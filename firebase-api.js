@@ -192,6 +192,28 @@
     if (!q.empty) { await q.docs[0].ref.set(fields, { merge: true }); await Promise.all(q.docs.slice(1).map(function (d) { return d.ref.delete(); })); }
     else await genericAdd("Transaction", fields);
   }
+  async function oldNameOf(key, payload, field) {
+    const m = MAP[key]; const id = payload[m.idField]; if (id === undefined || id === null || id === "") return "";
+    let snap = await db.collection(m.coll).doc(String(id)).get();
+    if (snap.exists) return String((snap.data() || {})[field] || "");
+    const q = await db.collection(m.coll).where(m.idField, "==", id).limit(1).get();
+    return q.empty ? "" : String((q.docs[0].data() || {})[field] || "");
+  }
+  // When a master name changes, every linked entry must move with it — otherwise balances drop to zero.
+  const RENAME_LINKS = {
+    Supplier: [["transactions", "Supplier"], ["transactions", "FareSupplier"], ["payments", "Supplier"], ["bf", "Supplier"]],
+    Staff: [["staffSalary", "StaffName"], ["staffPayments", "StaffName"], ["staffAttendance", "StaffName"], ["staffBF", "Name"], ["staffBF", "StaffName"]],
+    Mistri: [["mistriDue", "MistriName"], ["mistriPayments", "MistriName"], ["mistriAdvances", "MistriName"], ["mistriBF", "Name"], ["mistriBF", "MistriName"]],
+    Labour: [["labourEntries", "LabourName"], ["labourPayments", "LabourName"], ["labourAdvances", "LabourName"], ["labourBF", "Name"], ["labourBF", "LabourName"]],
+    Site: [["transactions", "Site"], ["dieselTx", "Site"], ["siteAllocations", "Site"], ["siteExpenses", "Site"], ["siteTransfers", "FromSite"], ["siteTransfers", "ToSite"], ["siteTransfers", "From"], ["siteTransfers", "To"], ["mistriDue", "Site"], ["mistriPayments", "Site"], ["mistriAdvances", "Site"], ["labourEntries", "Site"], ["labourPayments", "Site"], ["labourAdvances", "Site"], ["labour", "DefaultSite"], ["otherPayments", "Site"], ["payments", "Site"], ["payments", "DiscountSite"], ["otherPayments", "DiscountSite"], ["cementReceived", "Site"], ["cementUsed", "Site"], ["vehicleDailyLog", "Site"], ["driverAllocations", "Site"]]
+  };
+  async function cascadeRename(kind, from, to) {
+    from = String(from || "").trim(); to = String(to || "").trim();
+    if (!from || !to || from === to) return 0;
+    let n = 0;
+    for (const l of RENAME_LINKS[kind] || []) { try { n += await batchRename(l[0], l[1], from, to); } catch (e) {} }
+    return n;
+  }
   async function batchRename(coll, field, from, to) {
     const snap = await db.collection(coll).where(field, "==", from).get();
     for (let i = 0; i < snap.docs.length; i += 400) {
@@ -209,24 +231,27 @@
     return (Number(p.DailyPrice) || 0) * (Number(p.HowManyLabour) || 0) + additional + fare;
   }
 
+  // Must match the Money & Sites wallet table exactly (index.html → userBalanceBreakdown):
+  // payments/advances belong to whoever entered them (CreatedBy), site money to User, other payments to WalletUser/From.
+  // Rejected entries are excluded, same as on screen.
   async function computeUserBalance(walletUserName) {
-    const [fundTransfers, siteAllocations, driverAllocations, payments, dieselPayments, staffPayments, mistriPayments, mistriAdvances, labourPayments, labourAdvances, otherPayments] = await Promise.all([
-      colToArray("fundTransfers"), colToArray("siteAllocations"), colToArray("driverAllocations"), colToArray("payments"), colToArray("dieselPayments"),
+    const [fundTransfers, siteAllocations, payments, dieselPayments, staffPayments, mistriPayments, mistriAdvances, labourPayments, labourAdvances, otherPayments] = await Promise.all([
+      colToArray("fundTransfers"), colToArray("siteAllocations"), colToArray("payments"), colToArray("dieselPayments"),
       colToArray("staffPayments"), colToArray("mistriPayments"), colToArray("mistriAdvances"), colToArray("labourPayments"), colToArray("labourAdvances"), colToArray("otherPayments")
     ]);
-    const sumBy = function (arr, field, matchFn) { return arr.filter(matchFn).reduce(function (a, r) { return a + (Number(r[field]) || 0); }, 0); };
-    const byWallet = function (fallbackField) { return function (r) { return (r.WalletUser || r[fallbackField]) === walletUserName; }; };
-    const received = sumBy(fundTransfers, "Amount", function (t) { return t.To === walletUserName; });
-    const sentOut = sumBy(fundTransfers, "Amount", function (t) { return t.From === walletUserName; });
-    const toSite = sumBy(siteAllocations, "Amount", byWallet("User"));
-    const toDriver = sumBy(driverAllocations, "Amount", byWallet("User"));
-    const toSupplier = sumBy(payments, "AmountPaid", byWallet("CreatedBy"));
-    const toDiesel = sumBy(dieselPayments, "AmountPaid", byWallet("CreatedBy"));
-    const toStaff = sumBy(staffPayments, "AmountPaid", byWallet("CreatedBy"));
-    const toMistri = sumBy(mistriPayments, "AmountPaid", byWallet("CreatedBy")) + sumBy(mistriAdvances, "Amount", byWallet("From"));
-    const toLabour = sumBy(labourPayments, "AmountPaid", byWallet("CreatedBy")) + sumBy(labourAdvances, "Amount", byWallet("From"));
-    const toOther = sumBy(otherPayments, "Amount", byWallet("From"));
-    return received - sentOut - toSite - toDriver - toSupplier - toDiesel - toStaff - toMistri - toLabour - toOther;
+    const live = function (r) { return r.ApprovalStatus !== "Rejected"; };
+    const sumBy = function (arr, field, matchFn) { return arr.filter(function (r) { return live(r) && matchFn(r); }).reduce(function (a, r) { return a + (Number(r[field]) || 0); }, 0); };
+    const by = function (field) { return function (r) { return r[field] === walletUserName; }; };
+    const received = sumBy(fundTransfers, "Amount", by("To"));
+    const sentOut = sumBy(fundTransfers, "Amount", by("From"));
+    const toSite = sumBy(siteAllocations, "Amount", by("User"));
+    const toSupplier = sumBy(payments, "AmountPaid", by("CreatedBy"));
+    const toDiesel = sumBy(dieselPayments, "AmountPaid", by("CreatedBy"));
+    const toStaff = sumBy(staffPayments, "AmountPaid", by("CreatedBy"));
+    const toMistri = sumBy(mistriPayments, "AmountPaid", by("CreatedBy")) + sumBy(mistriAdvances, "Amount", by("CreatedBy"));
+    const toLabour = sumBy(labourPayments, "AmountPaid", by("CreatedBy")) + sumBy(labourAdvances, "Amount", by("CreatedBy"));
+    const toOther = sumBy(otherPayments, "Amount", function (r) { return (r.WalletUser || r.From) === walletUserName; });
+    return received - sentOut - toSite - toSupplier - toDiesel - toStaff - toMistri - toLabour - toOther;
   }
 
   async function checkMoneySpend(requesterName, walletUserName, amount) {
@@ -308,9 +333,10 @@
         if (from === to) return { success: false, message: "New name is the same." };
         const clash = await db.collection("suppliers").where("SupplierName", "==", to).limit(1).get();
         if (!clash.empty) return { success: false, message: "A supplier named \"" + to + "\" already exists." };
-        const n = [await batchRename("suppliers", "SupplierName", from, to), await batchRename("transactions", "Supplier", from, to), await batchRename("transactions", "FareSupplier", from, to), await batchRename("payments", "Supplier", from, to), await batchRename("bf", "Supplier", from, to)];
-        await auditLog(p.CreatedBy || "", "Renamed Supplier", "Suppliers", from, from + " → " + to + " (" + (n[1] + n[3] + n[4]) + " entries)");
-        return { success: true, message: "Renamed to " + to + ". " + (n[1] + n[2] + n[3] + n[4]) + " entries updated." };
+        await batchRename("suppliers", "SupplierName", from, to);
+        const moved = await cascadeRename("Supplier", from, to);
+        await auditLog(p.CreatedBy || "", "Renamed Supplier", "Suppliers", from, from + " → " + to + " (" + moved + " entries)");
+        return { success: true, renamed: true, oldName: from, message: "Renamed to " + to + ". " + moved + " entries updated." };
       }
       case "setApproval": {
         const m = MAP[p.key]; if (!m) return { success: false, message: "Unknown entry type." };
@@ -568,7 +594,7 @@
 
       case "getSuppliers": return { success: true, data: await colToArray("suppliers") };
       case "addSupplier": { const r = await genericAdd("Supplier", { SupplierName: p.SupplierName, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); await auditLog(p.CreatedBy, "Added Supplier", "Suppliers", r.id, p.SupplierName); return { success: true, message: "Supplier saved successfully." }; }
-      case "updateSupplier": { const ok = await genericUpdate("Supplier", p, { SupplierName: p.SupplierName, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); if (!ok) return { success: false, message: "Supplier not found." }; await auditLog(p.CreatedBy, "Updated Supplier", "Suppliers", p.SupplierID, p.SupplierName); return { success: true, message: "Supplier updated successfully." }; }
+      case "updateSupplier": { const oldN = await oldNameOf("Supplier", p, "SupplierName"); const ok = await genericUpdate("Supplier", p, { SupplierName: p.SupplierName, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); if (!ok) return { success: false, message: "Supplier not found." }; const moved = await cascadeRename("Supplier", oldN, p.SupplierName); await auditLog(p.CreatedBy, "Updated Supplier", "Suppliers", p.SupplierID, p.SupplierName + (moved ? " (renamed from " + oldN + ", " + moved + " entries)" : "")); return { success: true, renamed: moved > 0 || (oldN && oldN !== p.SupplierName), oldName: oldN, message: "Supplier updated successfully." + (moved ? " " + moved + " entries moved to the new name." : "") }; }
       case "deleteSupplier": await genericDelete("Supplier", p.SupplierID); await auditLog(p.CreatedBy, "Deleted Supplier", "Suppliers", p.SupplierID, p.SupplierName || ""); return { success: true, message: "Supplier deleted successfully." };
 
       case "getTransactions": return { success: true, data: await colToArray("transactions") };
@@ -577,7 +603,7 @@
       case "deleteTransaction": await genericDelete("Transaction", p.SLNo); await syncFareLink(p.SLNo, {}); await auditLog(p.CreatedBy, "Deleted Transaction", "SupplierTransactions", p.SLNo, ""); return { success: true, message: "Transaction deleted successfully." };
 
       case "getPayments": return { success: true, data: await colToArray("payments") };
-      case "addPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("Payment", { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Site: p.Site || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Supplier Payment", "SupplierPayments", r.id, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Payment saved successfully." }; }
+      case "addPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("Payment", { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Site: p.Site || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Supplier Payment", "SupplierPayments", r.id, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Payment saved successfully." }; }
       case "updatePayment": { const ok = await genericUpdate("Payment", p, { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber, Site: p.Site || "", Remarks: p.Remarks, WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Payment not found." }; await auditLog(p.CreatedBy, "Updated Supplier Payment", "SupplierPayments", p.PaymentID, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Payment updated successfully." }; }
       case "deletePayment": await genericDelete("Payment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Payment", "SupplierPayments", p.PaymentID, ""); return { success: true, message: "Payment deleted successfully." };
 
@@ -607,7 +633,7 @@
       case "deleteDieselTransaction": await genericDelete("DieselTransaction", p.SLNo); await auditLog(p.CreatedBy, "Deleted Diesel Transaction", "DieselTransactions", p.SLNo, ""); return { success: true, message: "Diesel transaction deleted successfully." };
 
       case "getDieselPayments": return { success: true, data: await colToArray("dieselPayments") };
-      case "addDieselPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("DieselPayment", { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Site: p.Site || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Diesel Payment", "DieselPayments", r.id, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Diesel payment saved successfully." }; }
+      case "addDieselPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("DieselPayment", { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Site: p.Site || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Diesel Payment", "DieselPayments", r.id, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Diesel payment saved successfully." }; }
       case "updateDieselPayment": { const ok = await genericUpdate("DieselPayment", p, { Date: p.Date, Supplier: p.Supplier, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber, Site: p.Site || "", Remarks: p.Remarks, WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Diesel payment not found." }; await auditLog(p.CreatedBy, "Updated Diesel Payment", "DieselPayments", p.PaymentID, p.Supplier + " ₹" + p.AmountPaid); return { success: true, message: "Diesel payment updated successfully." }; }
       case "deleteDieselPayment": await genericDelete("DieselPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Diesel Payment", "DieselPayments", p.PaymentID, ""); return { success: true, message: "Diesel payment deleted successfully." };
 
@@ -618,7 +644,7 @@
 
       case "getSites": return { success: true, data: await colToArray("sites") };
       case "addSite": { const r = await genericAdd("Site", { SiteName: p.SiteName }); await auditLog(p.CreatedBy, "Added Site", "Sites", r.id, p.SiteName); return { success: true, message: "Site saved successfully." }; }
-      case "updateSite": { const ok = await genericUpdate("Site", p, { SiteName: p.SiteName }); if (!ok) return { success: false, message: "Site not found." }; await auditLog(p.CreatedBy, "Updated Site", "Sites", p.SiteID, p.SiteName); return { success: true, message: "Site updated successfully." }; }
+      case "updateSite": { const oldN = await oldNameOf("Site", p, "SiteName"); const ok = await genericUpdate("Site", p, { SiteName: p.SiteName }); if (!ok) return { success: false, message: "Site not found." }; const moved = await cascadeRename("Site", oldN, p.SiteName); await auditLog(p.CreatedBy, "Updated Site", "Sites", p.SiteID, p.SiteName + (moved ? " (renamed from " + oldN + ")" : "")); return { success: true, renamed: !!(oldN && oldN !== p.SiteName), oldName: oldN, message: "Site updated successfully." + (moved ? " " + moved + " entries moved to the new name." : "") }; }
       case "deleteSite": await genericDelete("Site", p.SiteID); await auditLog(p.CreatedBy, "Deleted Site", "Sites", p.SiteID, ""); return { success: true, message: "Site deleted successfully." };
 
       case "getVehicles": return { success: true, data: await colToArray("vehicles") };
@@ -638,7 +664,7 @@
 
       case "getStaff": return { success: true, data: await colToArray("staff") };
       case "addStaff": { const r = await genericAdd("Staff", { Name: p.Name, Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); await auditLog(p.CreatedBy, "Added Staff", "Staff", r.id, p.Name); return { success: true, message: "Staff saved successfully." }; }
-      case "updateStaff": { const upd = { Name: p.Name, Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }; if (Array.isArray(p.RateHistory)) upd.RateHistory = p.RateHistory; const ok = await genericUpdate("Staff", p, upd); if (!ok) return { success: false, message: "Staff not found." }; await auditLog(p.CreatedBy, "Updated Staff", "Staff", p.StaffID, p.Name); return { success: true, message: "Staff updated successfully." }; }
+      case "updateStaff": { const oldN = await oldNameOf("Staff", p, "Name"); const upd = { Name: p.Name, Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }; if (Array.isArray(p.RateHistory)) upd.RateHistory = p.RateHistory; const ok = await genericUpdate("Staff", p, upd); if (!ok) return { success: false, message: "Staff not found." }; const moved = await cascadeRename("Staff", oldN, p.Name); await auditLog(p.CreatedBy, "Updated Staff", "Staff", p.StaffID, p.Name + (moved ? " (renamed from " + oldN + ")" : "")); if (oldN && oldN !== p.Name) return { success: true, renamed: true, oldName: oldN, message: "Staff updated. " + moved + " entries moved to the new name." }; return { success: true, message: "Staff updated successfully." }; }
       case "deleteStaff": await genericDelete("Staff", p.StaffID); await auditLog(p.CreatedBy, "Deleted Staff", "Staff", p.StaffID, p.Name || ""); return { success: true, message: "Staff deleted successfully." };
 
       case "getStaffSalary": return { success: true, data: await colToArray("staffSalary") };
@@ -647,7 +673,7 @@
       case "deleteStaffSalary": await genericDelete("StaffSalary", p.SalaryID); await auditLog(p.CreatedBy, "Deleted Staff Salary", "StaffSalary", p.SalaryID, ""); return { success: true, message: "Salary slip deleted successfully." };
 
       case "getStaffPayments": return { success: true, data: await colToArray("staffPayments") };
-      case "addStaffPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("StaffPayment", { Date: p.Date, StaffName: p.StaffName, AmountPaid: p.AmountPaid, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Staff Payment", "StaffPayments", r.id, p.StaffName + " ₹" + p.AmountPaid); return { success: true, message: "Staff payment saved successfully." }; }
+      case "addStaffPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("StaffPayment", { Date: p.Date, StaffName: p.StaffName, AmountPaid: p.AmountPaid, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Staff Payment", "StaffPayments", r.id, p.StaffName + " ₹" + p.AmountPaid); return { success: true, message: "Staff payment saved successfully." }; }
       case "updateStaffPayment": { const ok = await genericUpdate("StaffPayment", p, { Date: p.Date, StaffName: p.StaffName, AmountPaid: p.AmountPaid, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber, Remarks: p.Remarks, WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Staff payment not found." }; await auditLog(p.CreatedBy, "Updated Staff Payment", "StaffPayments", p.PaymentID, p.StaffName + " ₹" + p.AmountPaid); return { success: true, message: "Staff payment updated successfully." }; }
       case "deleteStaffPayment": await genericDelete("StaffPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Staff Payment", "StaffPayments", p.PaymentID, ""); return { success: true, message: "Staff payment deleted successfully." };
 
@@ -657,7 +683,7 @@
 
       case "getMistri": return { success: true, data: await colToArray("mistri") };
       case "addMistri": { const r = await genericAdd("Mistri", { Name: p.Name, ContactNumber: p.ContactNumber || "", DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); await auditLog(p.CreatedBy, "Added Mistri", "Mistri", r.id, p.Name); return { success: true, message: "Mistri saved successfully." }; }
-      case "updateMistri": { const ok = await genericUpdate("Mistri", p, { Name: p.Name, ContactNumber: p.ContactNumber || "", DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); if (!ok) return { success: false, message: "Mistri not found." }; await auditLog(p.CreatedBy, "Updated Mistri", "Mistri", p.MistriID, p.Name); return { success: true, message: "Mistri updated successfully." }; }
+      case "updateMistri": { const oldN = await oldNameOf("Mistri", p, "Name"); const ok = await genericUpdate("Mistri", p, { Name: p.Name, ContactNumber: p.ContactNumber || "", DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); if (!ok) return { success: false, message: "Mistri not found." }; const moved = await cascadeRename("Mistri", oldN, p.Name); await auditLog(p.CreatedBy, "Updated Mistri", "Mistri", p.MistriID, p.Name + (moved ? " (renamed from " + oldN + ")" : "")); return { success: true, renamed: !!(oldN && oldN !== p.Name), oldName: oldN, message: "Mistri updated successfully." + (moved ? " " + moved + " entries moved to the new name." : "") }; }
       case "deleteMistri": await genericDelete("Mistri", p.MistriID); await auditLog(p.CreatedBy, "Deleted Mistri", "Mistri", p.MistriID, ""); return { success: true, message: "Mistri deleted successfully." };
 
       case "getMistriDue": return { success: true, data: await colToArray("mistriDue") };
@@ -666,18 +692,18 @@
       case "deleteMistriDue": await genericDelete("MistriDue", p.DueID); await auditLog(p.CreatedBy, "Deleted Mistri Due", "MistriDue", p.DueID, ""); return { success: true, message: "Mistri due deleted successfully." };
 
       case "getMistriPayments": return { success: true, data: await colToArray("mistriPayments") };
-      case "addMistriPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("MistriPayment", { Date: p.Date, MistriName: p.MistriName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod || "", ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Mistri Payment", "MistriPayments", r.id, p.MistriName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Mistri payment saved successfully." }; }
+      case "addMistriPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("MistriPayment", { Date: p.Date, MistriName: p.MistriName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod || "", ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Mistri Payment", "MistriPayments", r.id, p.MistriName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Mistri payment saved successfully." }; }
       case "updateMistriPayment": { const ok = await genericUpdate("MistriPayment", p, { Date: p.Date, MistriName: p.MistriName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber, Remarks: p.Remarks, WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Mistri payment not found." }; await auditLog(p.CreatedBy, "Updated Mistri Payment", "MistriPayments", p.PaymentID, p.MistriName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Mistri payment updated successfully." }; }
       case "deleteMistriPayment": await genericDelete("MistriPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Mistri Payment", "MistriPayments", p.PaymentID, ""); return { success: true, message: "Mistri payment deleted successfully." };
 
       case "getMistriAdvances": return { success: true, data: await colToArray("mistriAdvances") };
-      case "addMistriAdvance": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("MistriAdvance", { Date: p.Date, From: "Sukadev", MistriName: p.MistriName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Mistri Advance", "MistriAdvances", r.id, p.MistriName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance sent successfully." }; }
+      case "addMistriAdvance": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("MistriAdvance", { Date: p.Date, From: "Sukadev", MistriName: p.MistriName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Mistri Advance", "MistriAdvances", r.id, p.MistriName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance sent successfully." }; }
       case "updateMistriAdvance": { const ok = await genericUpdate("MistriAdvance", p, { Date: p.Date, From: p.From, MistriName: p.MistriName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod, Remarks: p.Remarks }); if (!ok) return { success: false, message: "Advance not found." }; await auditLog(p.CreatedBy, "Updated Mistri Advance", "MistriAdvances", p.AdvanceID, p.MistriName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance updated successfully." }; }
       case "deleteMistriAdvance": await genericDelete("MistriAdvance", p.AdvanceID); await auditLog(p.CreatedBy, "Deleted Mistri Advance", "MistriAdvances", p.AdvanceID, ""); return { success: true, message: "Advance deleted successfully." };
 
       case "getLabour": return { success: true, data: await colToArray("labour") };
       case "addLabour": { const r = await genericAdd("Labour", { Name: p.Name, ContactNumber: p.ContactNumber || "", DefaultSite: p.DefaultSite || "", BFAmount: p.BFAmount || 0 }); await auditLog(p.CreatedBy, "Added Labour", "Labour", r.id, p.Name); return { success: true, message: "Labour saved successfully." }; }
-      case "updateLabour": { const ok = await genericUpdate("Labour", p, { Name: p.Name, ContactNumber: p.ContactNumber || "", DefaultSite: p.DefaultSite || "", BFAmount: p.BFAmount || 0 }); if (!ok) return { success: false, message: "Labour not found." }; await auditLog(p.CreatedBy, "Updated Labour", "Labour", p.LabourID, p.Name); return { success: true, message: "Labour updated successfully." }; }
+      case "updateLabour": { const oldN = await oldNameOf("Labour", p, "Name"); const ok = await genericUpdate("Labour", p, { Name: p.Name, ContactNumber: p.ContactNumber || "", DefaultSite: p.DefaultSite || "", BFAmount: p.BFAmount || 0 }); if (!ok) return { success: false, message: "Labour not found." }; const moved = await cascadeRename("Labour", oldN, p.Name); await auditLog(p.CreatedBy, "Updated Labour", "Labour", p.LabourID, p.Name + (moved ? " (renamed from " + oldN + ")" : "")); return { success: true, renamed: !!(oldN && oldN !== p.Name), oldName: oldN, message: "Labour updated successfully." + (moved ? " " + moved + " entries moved to the new name." : "") }; }
       case "deleteLabour": await genericDelete("Labour", p.LabourID); await auditLog(p.CreatedBy, "Deleted Labour", "Labour", p.LabourID, ""); return { success: true, message: "Labour deleted successfully." };
 
       case "getLabourEntries": return { success: true, data: await colToArray("labourEntries") };
@@ -686,12 +712,12 @@
       case "deleteLabourEntry": await genericDelete("LabourEntry", p.EntryID); await auditLog(p.CreatedBy, "Deleted Labour Entry", "LabourEntries", p.EntryID, ""); return { success: true, message: "Labour entry deleted successfully." };
 
       case "getLabourPayments": return { success: true, data: await colToArray("labourPayments") };
-      case "addLabourPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("LabourPayment", { Date: p.Date, LabourName: p.LabourName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod || "", ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Labour Payment", "LabourPayments", r.id, p.LabourName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Labour payment saved successfully." }; }
+      case "addLabourPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.AmountPaid); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("LabourPayment", { Date: p.Date, LabourName: p.LabourName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod || "", ReferenceNumber: p.ReferenceNumber || "", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Labour Payment", "LabourPayments", r.id, p.LabourName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Labour payment saved successfully." }; }
       case "updateLabourPayment": { const ok = await genericUpdate("LabourPayment", p, { Date: p.Date, LabourName: p.LabourName, Site: p.Site, AmountPaid: p.AmountPaid, DiscountAmount: p.DiscountAmount || 0, PaymentMethod: p.PaymentMethod, ReferenceNumber: p.ReferenceNumber, Remarks: p.Remarks, WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Labour payment not found." }; await auditLog(p.CreatedBy, "Updated Labour Payment", "LabourPayments", p.PaymentID, p.LabourName + " @ " + p.Site + " ₹" + p.AmountPaid); return { success: true, message: "Labour payment updated successfully." }; }
       case "deleteLabourPayment": await genericDelete("LabourPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Labour Payment", "LabourPayments", p.PaymentID, ""); return { success: true, message: "Labour payment deleted successfully." };
 
       case "getLabourAdvances": return { success: true, data: await colToArray("labourAdvances") };
-      case "addLabourAdvance": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("LabourAdvance", { Date: p.Date, From: "Sukadev", LabourName: p.LabourName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Labour Advance", "LabourAdvances", r.id, p.LabourName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance sent successfully." }; }
+      case "addLabourAdvance": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("LabourAdvance", { Date: p.Date, From: "Sukadev", LabourName: p.LabourName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Labour Advance", "LabourAdvances", r.id, p.LabourName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance sent successfully." }; }
       case "updateLabourAdvance": { const ok = await genericUpdate("LabourAdvance", p, { Date: p.Date, From: p.From, LabourName: p.LabourName, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod, Remarks: p.Remarks }); if (!ok) return { success: false, message: "Advance not found." }; await auditLog(p.CreatedBy, "Updated Labour Advance", "LabourAdvances", p.AdvanceID, p.LabourName + " @ " + p.Site + " ₹" + p.Amount); return { success: true, message: "Advance updated successfully." }; }
       case "deleteLabourAdvance": await genericDelete("LabourAdvance", p.AdvanceID); await auditLog(p.CreatedBy, "Deleted Labour Advance", "LabourAdvances", p.AdvanceID, ""); return { success: true, message: "Advance deleted successfully." };
 
@@ -701,12 +727,12 @@
       case "deleteFundTransfer": await genericDelete("FundTransfer", p.TransferID); await auditLog(p.CreatedBy, "Deleted Fund Transfer", "FundTransfers", p.TransferID, ""); return { success: true, message: "Fund transfer deleted successfully." };
 
       case "getSiteAllocations": return { success: true, data: await colToArray("siteAllocations") };
-      case "addSiteAllocation": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("SiteAllocation", { Date: p.Date, User: p.User, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Site Allocation", "SiteAllocations", r.id, p.User + " -> " + p.Site + " Rs." + p.Amount); return { success: true, message: "Site allocation saved successfully." }; }
+      case "addSiteAllocation": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("SiteAllocation", { Date: p.Date, User: p.User, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Site Allocation", "SiteAllocations", r.id, p.User + " -> " + p.Site + " Rs." + p.Amount); return { success: true, message: "Site allocation saved successfully." }; }
       case "updateSiteAllocation": { const ok = await genericUpdate("SiteAllocation", p, { Date: p.Date, User: p.User, Site: p.Site, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Site allocation not found." }; await auditLog(p.CreatedBy, "Updated Site Allocation", "SiteAllocations", p.AllocationID, p.User + " -> " + p.Site + " Rs." + p.Amount); return { success: true, message: "Site allocation updated successfully." }; }
       case "deleteSiteAllocation": await genericDelete("SiteAllocation", p.AllocationID); await auditLog(p.CreatedBy, "Deleted Site Allocation", "SiteAllocations", p.AllocationID, ""); return { success: true, message: "Site allocation deleted successfully." };
 
       case "getDriverAllocations": return { success: true, data: await colToArray("driverAllocations") };
-      case "addDriverAllocation": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("DriverAllocation", { Date: p.Date, User: p.User, VehicleNumber: p.VehicleNumber, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Driver Allocation", "DriverAllocations", r.id, p.User + " -> " + p.VehicleNumber + " Rs." + p.Amount); return { success: true, message: "Driver allocation saved successfully." }; }
+      case "addDriverAllocation": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("DriverAllocation", { Date: p.Date, User: p.User, VehicleNumber: p.VehicleNumber, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Driver Allocation", "DriverAllocations", r.id, p.User + " -> " + p.VehicleNumber + " Rs." + p.Amount); return { success: true, message: "Driver allocation saved successfully." }; }
       case "updateDriverAllocation": { const ok = await genericUpdate("DriverAllocation", p, { Date: p.Date, User: p.User, VehicleNumber: p.VehicleNumber, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", WalletUser: "Sukadev" }); if (!ok) return { success: false, message: "Driver allocation not found." }; await auditLog(p.CreatedBy, "Updated Driver Allocation", "DriverAllocations", p.AllocationID, p.User + " -> " + p.VehicleNumber + " Rs." + p.Amount); return { success: true, message: "Driver allocation updated successfully." }; }
       case "deleteDriverAllocation": await genericDelete("DriverAllocation", p.AllocationID); await auditLog(p.CreatedBy, "Deleted Driver Allocation", "DriverAllocations", p.AllocationID, ""); return { success: true, message: "Driver allocation deleted successfully." };
 
@@ -766,7 +792,7 @@
         await auditLog(p.RequestedBy, "Rejected User", "Users", p.UserID, p.Name || "");
         return { success: true, message: "Request rejected." };
       }
-      case "addOtherPayment": { const chk = await checkMoneySpend(p.CreatedBy, "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("OtherPayment", { Date: p.Date, From: p.From, WalletUser: "Sukadev", Name: p.Name, Purpose: p.Purpose, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Other Payment", "OtherPayments", r.id, p.Name + " ₹" + p.Amount); return { success: true, message: "Payment saved successfully." }; }
+      case "addOtherPayment": { const chk = await checkMoneySpend(p.CreatedBy, p.CreatedBy || "Sukadev", p.Amount); if (!chk.ok) return { success: false, message: chk.message }; const r = await genericAdd("OtherPayment", { Date: p.Date, From: p.From, WalletUser: "Sukadev", Name: p.Name, Purpose: p.Purpose, Amount: p.Amount, PaymentMethod: p.PaymentMethod || "Cash", Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Added Other Payment", "OtherPayments", r.id, p.Name + " ₹" + p.Amount); return { success: true, message: "Payment saved successfully." }; }
       case "updateOtherPayment": { const ok = await genericUpdate("OtherPayment", p, { Date: p.Date, From: p.From, WalletUser: "Sukadev", Name: p.Name, Purpose: p.Purpose, Amount: p.Amount, PaymentMethod: p.PaymentMethod, Remarks: p.Remarks }); if (!ok) return { success: false, message: "Payment not found." }; await auditLog(p.CreatedBy, "Updated Other Payment", "OtherPayments", p.PaymentID, p.Name + " ₹" + p.Amount); return { success: true, message: "Payment updated successfully." }; }
       case "deleteOtherPayment": await genericDelete("OtherPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Other Payment", "OtherPayments", p.PaymentID, ""); return { success: true, message: "Payment deleted successfully." };
 

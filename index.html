@@ -4914,7 +4914,12 @@ class Component extends DCLogic {
         self.showToast(res.message || successMsg);
         self.closeModal();
         self.setState({ saveStatus: null });
-        self.refreshEntity(action);
+        if (res.renamed) {
+          const newName = payload.SupplierName || payload.Name || payload.SiteName || '';
+          const sel = { updateSupplier: 'selectedSupplier', updateStaff: 'selectedStaff', updateMistri: 'selectedMistri', updateLabour: 'selectedLabour', updateSite: 'selectedSite' }[action];
+          if (sel && res.oldName && self.state[sel] === res.oldName && newName) { const o = {}; o[sel] = newName; self.setState(o); }
+          self.loadAllQuiet();
+        } else self.refreshEntity(action);
       } else {
         self.setState({ saveStatus: null });
         self.showToast(res.message || 'Save failed.');
