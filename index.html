@@ -7826,7 +7826,7 @@ class Component extends DCLogic {
       dieselSupplierCards: dieselSupplierCards, dieselSupplierDetail: dieselSupplierDetail,
       vehicleCards: vehicleCards, vehicleDetail: vehicleDetail, openVehicleModal: function () { self.openModal('vehicle'); },
       vehiclesSummaryFilter: s.vehiclesSummaryFilter, onVehiclesSummaryFrom: this.setGenericFilter('vehiclesSummaryFilter', 'from'), onVehiclesSummaryTo: this.setGenericFilter('vehiclesSummaryFilter', 'to'), onVehiclesSummaryAll: this.clearFilterToAll('vehiclesSummaryFilter'), onExportVehiclesSummaryPDF: this.exportVehiclesSummaryPDF.bind(this),
-      canCorrectAttendance: self.isApprover(),
+      canCorrectAttendance: self.isApprover() || myName === 'Sukadev',
       accessModalOpen: !!s.accessEdit, accessName: s.accessEdit ? s.accessEdit.Name : '',
       accessRows: s.accessEdit ? self.accessSections().map(function (sec) { const on = s.accessEdit.sections.indexOf(sec[0]) !== -1; return { label: sec[1], on: on, toggle: function () { self.setState(function (st) { const a = Object.assign({}, st.accessEdit); a.sections = on ? a.sections.filter(function (x) { return x !== sec[0]; }) : a.sections.concat([sec[0]]); return { accessEdit: a }; }); } }; }) : [],
       closeAccessModal: function () { self.setState({ accessEdit: null }); }, saveEditAccess: this.saveEditAccess.bind(this),
