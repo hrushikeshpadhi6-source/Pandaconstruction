@@ -545,7 +545,8 @@
       }
       case "getAllData": {
         const names = ["suppliers", "transactions", "payments", "bf", "dieselTx", "dieselPayments", "dieselBF", "sites", "materials", "users", "staff", "staffSalary", "staffPayments", "fundTransfers", "siteAllocations", "siteExpenses", "siteTransfers", "otherPayments", "staffAttendance", "mistri", "mistriDue", "mistriPayments", "mistriAdvances", "labour", "labourEntries", "labourPayments", "labourAdvances", "taskCompletions", "staffBF", "labourBF", "mistriBF", "vehicles", "vehicleDailyLog", "cementReceived", "cementUsed", "driverAllocations", "duplicateReviews", "notifications"];
-        const dateFilteredNames = ["transactions", "payments", "dieselTx", "dieselPayments", "siteExpenses", "siteTransfers", "staffPayments", "mistriPayments", "mistriAdvances", "labourPayments", "labourAdvances", "otherPayments", "fundTransfers", "siteAllocations", "vehicleDailyLog", "cementReceived", "cementUsed", "staffAttendance", "labourEntries", "driverAllocations"];
+        // Wallet-balance collections (fundTransfers, siteAllocations, payments, dieselPayments, staffPayments, mistriPayments, mistriAdvances, labourPayments, labourAdvances, otherPayments) are intentionally NOT date-filtered: user wallets have no brought-forward opening balance, so the wallet balance needs full history to match the server Send check. Supplier/staff/diesel/mistri/labour views self-filter by their own BF date, so full history does not affect them.
+        const dateFilteredNames = ["transactions", "dieselTx", "siteExpenses", "siteTransfers", "vehicleDailyLog", "cementReceived", "cementUsed", "staffAttendance", "labourEntries", "driverAllocations"];
         // Step 1 (parallel): BF ledgers + settings + every non-date collection. BF arrays give the
         // cutoff, so they are read once and reused instead of fetched twice.
         const firstNames = names.filter(function (n) { return dateFilteredNames.indexOf(n) === -1; });
