@@ -2175,7 +2175,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.funds }}">
-      <div style="font-weight:700;font-size:15px;margin-bottom:12px;">Sukadev's Wallet (v2)</div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:12px;">Sukadev's Wallet (v3)</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:12px;">
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;"><div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Received</div><div style="font-size:22px;font-weight:700;color:#2e9e5b;">{{ sukadevWallet.receivedFmt }}</div></div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;"><div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Total Expenditure</div><div style="font-size:22px;font-weight:700;color:#e2574c;">{{ sukadevWallet.spentFmt }}</div></div>
@@ -6368,7 +6368,7 @@ class Component extends DCLogic {
     const bucket = function (pm) { return pm === 'Cash' ? 'cash' : 'ac'; };
     const sumByMethod = function (list, amtField) {
       let cash = 0, ac = 0;
-      (list || []).forEach(function (r) { const v = Number(r[amtField]) || 0; if (bucket(r.PaymentMethod) === 'cash') cash += v; else ac += v; });
+      (list || []).forEach(function (r) { if (r && r.ApprovalStatus === 'Rejected') return; const v = Number(r[amtField]) || 0; if (bucket(r.PaymentMethod) === 'cash') cash += v; else ac += v; });
       return { cash: cash, ac: ac };
     };
     const received = sumByMethod(s.fundTransfers.filter(function (t) { return t.To === name; }), 'Amount');
