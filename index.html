@@ -6381,7 +6381,7 @@ class Component extends DCLogic {
     const mistriAdv = sumByMethod(s.mistriAdvances.filter(function (p) { return p.CreatedBy === name; }), 'Amount');
     const labour = sumByMethod(s.labourPayments.filter(function (p) { return p.CreatedBy === name; }), 'AmountPaid');
     const labourAdv = sumByMethod(s.labourAdvances.filter(function (p) { return p.CreatedBy === name; }), 'Amount');
-    const other = sumByMethod(s.otherPayments.filter(function (p) { return p.From === name; }), 'Amount');
+    const other = sumByMethod(s.otherPayments.filter(function (p) { return (p.WalletUser || p.From) === name; }), 'Amount');
     const spentCash = sentOut.cash + allocated.cash + supplier.cash + diesel.cash + staff.cash + mistri.cash + mistriAdv.cash + labour.cash + labourAdv.cash + other.cash;
     const spentAC = sentOut.ac + allocated.ac + supplier.ac + diesel.ac + staff.ac + mistri.ac + mistriAdv.ac + labour.ac + labourAdv.ac + other.ac;
     return { receivedCash: received.cash, receivedAC: received.ac, receivedTotal: received.cash + received.ac, spentCash: spentCash, spentAC: spentAC, spentTotal: spentCash + spentAC, balanceCash: received.cash - spentCash, balanceAC: received.ac - spentAC, balanceTotal: (received.cash + received.ac) - (spentCash + spentAC) };
