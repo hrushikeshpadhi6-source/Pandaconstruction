@@ -163,6 +163,21 @@
     await db.collection(m.coll).doc(String(rec[m.idField])).set(rec);
     return { rec: rec, id: rec[m.idField] };
   }
+  // Records a before -> after audit entry for an edit, so Change History shows the old value.
+  async function auditFieldDiff(actor, key, recId, oldData, fields) {
+    try {
+      const skip = { CreatedAt: 1, WalletUser: 1 };
+      const parts = [];
+      Object.keys(fields || {}).forEach(function (f) {
+        if (skip[f]) return;
+        const ov = (oldData || {})[f];
+        const a = (ov === undefined || ov === null) ? '' : String(ov);
+        const b = (fields[f] === undefined || fields[f] === null) ? '' : String(fields[f]);
+        if (a !== b) parts.push(f + ': ' + (a === '' ? '(blank)' : a) + ' \u2192 ' + (b === '' ? '(blank)' : b));
+      });
+      if (parts.length) await auditLog(actor || '', 'Edited ' + key, key, recId, parts.join('; '));
+    } catch (e) {}
+  }
   async function genericUpdate(key, payload, fields) {
     const m = MAP[key];
     if (APPROVAL_CTX && APPROVAL_CTX.key === key && APPROVAL_CTX.fields) fields = Object.assign({}, fields, APPROVAL_CTX.fields);
@@ -174,10 +189,14 @@
       // fallback: doc ID drifted from the record's id field (older migrated rows) — find by field match.
       const q = await db.collection(m.coll).where(m.idField, "==", idVal).limit(1).get();
       if (q.empty) return false;
+      const _oldB = q.docs[0].data();
       await q.docs[0].ref.set(fields, { merge: true });
+      await auditFieldDiff(payload.CreatedBy, key, idVal, _oldB, fields);
       return true;
     }
+    const _oldA = snap.data();
     await ref.set(fields, { merge: true });
+    await auditFieldDiff(payload.CreatedBy, key, idVal, _oldA, fields);
     return true;
   }
   async function genericDelete(key, idValue) {
@@ -702,7 +721,7 @@
       case "deleteStaffPayment": await genericDelete("StaffPayment", p.PaymentID); await auditLog(p.CreatedBy, "Deleted Staff Payment", "StaffPayments", p.PaymentID, ""); return { success: true, message: "Staff payment deleted successfully." };
 
       case "getStaffAttendance": return { success: true, data: await colToArray("staffAttendance") };
-      case "addStaffAttendance": { const arr = await colToArray("staffAttendance"); const ex = arr.find(function (x) { return x.Date === p.Date && x.StaffName === p.StaffName; }); if (ex) { await db.collection("staffAttendance").doc(ex.AttendanceID).set({ Status: p.Status }, { merge: true }); await auditLog(p.CreatedBy, "Updated Attendance", "StaffAttendance", ex.AttendanceID, p.StaffName + " " + p.Date + " " + p.Status); return { success: true, message: "Attendance updated successfully." }; } const r = await genericAdd("StaffAttendance", { Date: p.Date, StaffName: p.StaffName, Status: p.Status, MarkedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Marked Attendance", "StaffAttendance", r.id, p.StaffName + " " + p.Date + " " + p.Status); return { success: true, message: "Attendance marked successfully." }; }
+      case "addStaffAttendance": { const arr = await colToArray("staffAttendance"); const ex = arr.find(function (x) { return x.Date === p.Date && x.StaffName === p.StaffName; }); if (ex) { const _oldAtt = ex.Status; await db.collection("staffAttendance").doc(ex.AttendanceID).set({ Status: p.Status }, { merge: true }); await auditLog(p.CreatedBy, "Updated Attendance", "StaffAttendance", ex.AttendanceID, p.StaffName + " " + p.Date + ": " + (_oldAtt || "(blank)") + " \u2192 " + p.Status); return { success: true, message: "Attendance updated successfully." }; } const r = await genericAdd("StaffAttendance", { Date: p.Date, StaffName: p.StaffName, Status: p.Status, MarkedBy: p.CreatedBy || "" }); await auditLog(p.CreatedBy, "Marked Attendance", "StaffAttendance", r.id, p.StaffName + " " + p.Date + " " + p.Status); return { success: true, message: "Attendance marked successfully." }; }
       case "updateStaffAttendance": { const ok = await genericUpdate("StaffAttendance", p, { Date: p.Date, StaffName: p.StaffName, Status: p.Status }); if (!ok) return { success: false, message: "Attendance record not found." }; await auditLog(p.CreatedBy, "Updated Attendance", "StaffAttendance", p.AttendanceID, p.StaffName + " " + p.Date + " " + p.Status); return { success: true, message: "Attendance updated successfully." }; }
 
       case "getMistri": return { success: true, data: await colToArray("mistri") };

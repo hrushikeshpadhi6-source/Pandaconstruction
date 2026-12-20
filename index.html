@@ -346,6 +346,24 @@
       </div>
     </sc-if>
     <sc-if value="{{ !loading }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:22px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(63,181,127,.16);color:#3fb57f;display:flex;align-items:center;justify-content:center;font-size:15px;">💵</span><span style="font-size:11.5px;color:var(--muted);">Cash in Hand</span></div>
+          <div style="font-size:21px;font-weight:800;">{{ dashCashInHand }}</div>
+        </div>
+        <div onClick="{{ onOpenSupplierOutstanding }}" style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(224,106,94,.16);color:#e06a5e;display:flex;align-items:center;justify-content:center;font-size:15px;">📄</span><span style="font-size:11.5px;color:var(--muted);">Owed to Suppliers</span></div>
+          <div style="font-size:21px;font-weight:800;color:{{ totalSupplierOutstandingColor }};">{{ totalSupplierOutstanding }}</div>
+        </div>
+        <div onClick="{{ onOpenCurrentMonth }}" style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:var(--chip);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;">📊</span><span style="font-size:11.5px;color:var(--muted);">This Month Spend</span></div>
+          <div style="font-size:21px;font-weight:800;">{{ currentMonthExpenditure }}</div>
+        </div>
+        <div onClick="{{ navApprovals }}" style="cursor:pointer;background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(91,141,239,.16);color:#5b8def;display:flex;align-items:center;justify-content:center;font-size:15px;">⏳</span><span style="font-size:11.5px;color:var(--muted);">Pending Approvals</span></div>
+          <div style="font-size:21px;font-weight:800;">{{ dashPending }}</div>
+        </div>
+      </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
         <div><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">From</label><input type="date" value="{{ dashFilters.from }}" onChange="{{ onDashFrom }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;" /></div>
         <div><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">To</label><input type="date" value="{{ dashFilters.to }}" onChange="{{ onDashTo }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;" /></div>
@@ -2982,6 +3000,34 @@
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;"><div style="font-size:12px;color:var(--muted);">Site Entries</div><div style="font-size:22px;font-weight:800;margin-top:4px;">{{ activityCounts.siteEntries }}</div></div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;"><div style="font-size:12px;color:var(--muted);">Attendance Marked</div><div style="font-size:22px;font-weight:800;margin-top:4px;">{{ activityCounts.attendance }}</div></div>
       </div>
+      <sc-if value="{{ canSeeAudit }}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;flex-wrap:wrap;gap:8px;">
+        <div style="font-weight:700;">Change History <span style="color:var(--muted);font-weight:400;font-size:12px;">(owners only — who changed what, and when)</span></div>
+        <button type="button" onClick="{{ onLoadAudit }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">{{ auditBtnLabel }}</button>
+      </div>
+      <input type="text" value="{{ listSearch.audit }}" onChange="{{ onSearchAudit }}" placeholder="Search change history..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
+        <table style="width:100%;border-collapse:collapse;min-width:640px;">
+          <thead><tr>
+            <th style="text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;">Time</th>
+            <th style="text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;">User</th>
+            <th style="text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;">Action</th>
+            <th style="text-align:left;padding:10px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);">What changed (before → after)</th>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ auditRows }}" as="a" hint-placeholder-count="6">
+              <tr>
+                <td style="padding:10px 12px;font-size:12px;border-bottom:1px solid var(--border-soft);white-space:nowrap;">{{ a.Timestamp }}</td>
+                <td style="padding:10px 12px;font-size:12px;border-bottom:1px solid var(--border-soft);white-space:nowrap;font-weight:600;">{{ a.User }}</td>
+                <td style="padding:10px 12px;font-size:12px;border-bottom:1px solid var(--border-soft);white-space:nowrap;">{{ a.Action }}</td>
+                <td style="padding:10px 12px;font-size:12px;border-bottom:1px solid var(--border-soft);color:var(--muted);">{{ a.Details }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <sc-if value="{{ !auditRows.length }}"><div style="padding:16px;text-align:center;color:var(--muted);font-size:13px;">{{ auditEmptyText }}</div></sc-if>
+      </div>
+      </sc-if>
 
 
     </sc-if>
@@ -3825,7 +3871,7 @@ class Component extends DCLogic {
     authMode: 'login', signupError: '', signingUp: false, pendingRoleChoice: {},
     suppliers: [], transactions: [], payments: [], bf: [],
     dieselTx: [], dieselPayments: [], dieselBF: [],
-    sites: [], materials: [], users: [], auditLog: [], siteTransfers: [],
+    sites: [], materials: [], users: [], auditLog: [], auditLoading: false, auditLoaded: false, siteTransfers: [],
     staff: [], staffSalary: [], staffPayments: [], staffAttendance: [], staffBF: [], mistri: [], mistriDue: [], mistriPayments: [], mistriAdvances: [], mistriBF: [], labour: [], labourEntries: [], labourPayments: [], labourAdvances: [], labourBF: [], vehicles: [], vehicleDailyLog: [], apprTab: '', apprSel: {}, notifications: [], rejectedEntries: {}, cbFrom: '', cbTo: '', cbMonth: '', cbUser: '', cbOpen: {}, fundTransfers: [], siteAllocations: [], driverAllocations: [], siteExpenses: [], otherPayments: [], cementReceived: [], cementUsed: [], taskCompletions: [], duplicateReviews: [], dupPanelOpen: false, listSearch: {}, taskDate: '', attendanceDate: '', attendanceExportMonth: '', mobileNavOpen: false, labourEntryTypeUI: 'Daily',
     selectedSupplier: null, selectedMistri: null, selectedLabour: null, selectedSite: null, selectedDieselSupplier: null, selectedVehicle: null, selectedCementSite: null, modal: null, editRecord: null,
     dashFilters: { from: '', to: '', supplier: '', site: '', material: '', vehicle: '' },
@@ -6080,6 +6126,7 @@ class Component extends DCLogic {
     api.__origCall = orig; api.__apprWrapped = true; api.call = gated;
   }
   canManageAccess() { const s = this.state.session; return !!s && (s.role === 'Owner' || s.role === 'Admin 1' || s.name === 'Hrushikesh Padhi'); }
+  loadAuditLog() { const self = this; this.setState({ auditLoading: true }); PandaAPI.call('getAuditLog', {}).then(function (r) { self.setState({ auditLoading: false, auditLoaded: true, auditLog: (r && r.data) ? r.data : [] }); }).catch(function () { self.setState({ auditLoading: false }); }); }
   isApprover() { const r = this.state.session && this.state.session.role; return r === 'Owner' || r === 'Admin 1'; }
   apprFindRec(cfg, id) {
     const s = this.state;
@@ -7521,6 +7568,11 @@ class Component extends DCLogic {
     const editRecordRaw = s.editRecord || {};
     const myName = s.session ? s.session.name : '';
     const isHrushikesh = !!(s.session && s.session.name === 'Hrushikesh Padhi');
+    const canSeeAudit = !!(s.session && (s.session.role === 'Owner' || s.session.name === 'Hrushikesh Padhi'));
+    const _auditQ = String((s.listSearch || {}).audit || '').trim().toLowerCase();
+    const auditRows = (s.auditLog || []).map(function (a) { return Object.assign({}, a, { Timestamp: self.fmtIST(a.Timestamp) }); }).filter(function (a) { if (!_auditQ) return true; return (String(a.User || '') + ' ' + String(a.Action || '') + ' ' + String(a.Details || '') + ' ' + String(a.Module || '')).toLowerCase().indexOf(_auditQ) !== -1; });
+    const auditBtnLabel = s.auditLoading ? 'Loading\u2026' : (s.auditLoaded ? 'Refresh' : 'Load change history');
+    const auditEmptyText = s.auditLoaded ? 'No changes match your search.' : 'Tap "Load change history" to view all edits.';
     const isSukadev = !!(s.session && s.session.name === 'Sukadev');
     const activeUsers = s.users.filter(function (u) { return u.Status === 'Active' || !u.Status; });
     const fmtSignupDate = function (v) { if (!v) return '—'; const d = new Date(v); return isNaN(d.getTime()) ? String(v) : d.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); };
@@ -7785,7 +7837,7 @@ class Component extends DCLogic {
       loggingIn: s.loggingIn, loginBtnOpacity: s.loggingIn ? '0.7' : '1', loginBtnLabel: s.loggingIn ? 'Signing in…' : 'Sign In', onRemarksKeyDown: this.onRemarksKeyDown.bind(this),
       saveStatus: s.saveStatus, savingActive: s.saveStatus === 'saving', savedActive: s.saveStatus === 'saved',
       passwordFieldType: s.showPassword ? 'text' : 'password', showPasswordLabel: s.showPassword ? 'Hide' : 'Show', toggleShowPassword: this.toggleShowPassword.bind(this),
-      authIsLogin: s.authMode === 'login', toggleAuthMode: this.toggleAuthMode.bind(this), submitSignup: this.submitSignup.bind(this), signupError: s.signupError, signingUp: s.signingUp, signupBtnLabel: s.signingUp ? 'Submitting…' : 'Request Account', activeUsers: activeUsers, isHrushikesh: isHrushikesh, pendingUsers: pendingUsers, hasPendingUsers: hasPendingUsers,
+      authIsLogin: s.authMode === 'login', toggleAuthMode: this.toggleAuthMode.bind(this), submitSignup: this.submitSignup.bind(this), signupError: s.signupError, signingUp: s.signingUp, signupBtnLabel: s.signingUp ? 'Submitting…' : 'Request Account', activeUsers: activeUsers, isHrushikesh: isHrushikesh, pendingUsers: pendingUsers, hasPendingUsers: hasPendingUsers, canSeeAudit: canSeeAudit, auditRows: auditRows, auditBtnLabel: auditBtnLabel, auditEmptyText: auditEmptyText, onLoadAudit: this.loadAuditLog.bind(this), onSearchAudit: this.setGenericFilter('listSearch', 'audit'),
       moneyEnabled: moneyEnabled, moneyGateTitle: moneyGateTitle, moneyGateOpacity: moneyGateOpacity, moneyGateCursor: moneyGateCursor, toggleMoneyPermission: this.toggleMoneyPermission.bind(this), isSukadev: isSukadev,
       theme: s.theme, themeToggleLabel: s.theme === 'light' ? 'Dark Mode' : 'Light Mode', toggleTheme: this.toggleTheme.bind(this),
       handleLogin: this.handleLogin.bind(this), logout: this.logout.bind(this), goBack: this.goBack.bind(this), partyOutstanding: partyOutstanding, onPartyPickerChange: this.onPartyPickerChange.bind(this),
@@ -7839,7 +7891,7 @@ class Component extends DCLogic {
       closeDashPopup: function () { self.setState({ dashboardPopup: null }); },
       onOpenSupplierPurchase: openDashPopup('Total Supplier Purchase — by Supplier', toPopupRows(supplierPurchaseBreakdown)),
       onOpenSupplierPaid: openDashPopup('Total Supplier Paid — by Supplier', toPopupRows(supplierPaidBreakdown)),
-      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)),
+      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)), dashCashInHand: sukadevWallet.balanceFmt, dashPending: pendingCount,
       onOpenDieselCost: openDashPopup('Total Diesel Cost — by Fuel Station', toPopupRows(dieselCostBreakdown)),
       onOpenDieselPaid: openDashPopup('Total Diesel Paid — by Fuel Station', toPopupRows(dieselPaidBreakdown)),
       onOpenDieselOutstanding: openDashPopup('Total Diesel Outstanding — by Fuel Station', toPopupRows(dieselOutstandingBreakdown)),
