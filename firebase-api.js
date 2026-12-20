@@ -144,6 +144,15 @@
   // Approval context: set by PandaAPI.call from the client's __approval hint, merged into the
   // record written by the matching entity's add/update.
   let APPROVAL_CTX = null;
+  // Supplier ID code: first 3 letters of the name (A-Z only, upper-cased, padded with X) plus a
+  // unique number, e.g. "Tapan Babu" -> TAP001. Stable: generated once, never changes on rename.
+  function makeSupplierCode(name, used) {
+    let letters = String(name || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3);
+    while (letters.length < 3) letters += "X";
+    let n = 1, code;
+    do { code = letters + String(n).padStart(3, "0"); n++; } while (used && used.has(code));
+    return code;
+  }
   async function genericAdd(key, payload) {
     const m = MAP[key];
     const ctx = APPROVAL_CTX;
@@ -570,6 +579,20 @@
         out.auditLog = []; // fetched separately via getAuditLog only when the Settings/Audit tab is opened
         out.maintenance = { enabled: String(settingsMap.MaintenanceMode) === "TRUE", message: settingsMap.MaintenanceMessage || "" };
         out.announcement = { enabled: String(settingsMap.AnnouncementEnabled) === "TRUE", message: settingsMap.AnnouncementMessage || "" };
+        // Backfill a stable supplier ID code for any supplier still lacking one. Deterministic
+        // (ordered by SupplierID) so concurrent loads compute identical codes, and idempotent: a
+        // no-op once every supplier has a code. Writes are fire-and-forget; the response already
+        // carries the new codes so the UI shows them on this very load.
+        if ((out.suppliers || []).some(function (s2) { return !s2.SupplierCode; })) {
+          const _scUsed = new Set();
+          out.suppliers.forEach(function (s2) { if (s2.SupplierCode) _scUsed.add(s2.SupplierCode); });
+          out.suppliers.slice().sort(function (a, b) { return String(a.SupplierID).localeCompare(String(b.SupplierID)); }).forEach(function (s2) {
+            if (s2.SupplierCode) return;
+            const code = makeSupplierCode(s2.SupplierName, _scUsed);
+            _scUsed.add(code); s2.SupplierCode = code;
+            db.collection("suppliers").doc(String(s2.SupplierID)).set({ SupplierCode: code }, { merge: true }).catch(function () {});
+          });
+        }
         out.loadedAt = new Date().toISOString();
         return out;
       }
@@ -594,13 +617,13 @@
       }
 
       case "getSuppliers": return { success: true, data: await colToArray("suppliers") };
-      case "addSupplier": { const r = await genericAdd("Supplier", { SupplierName: p.SupplierName, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); await auditLog(p.CreatedBy, "Added Supplier", "Suppliers", r.id, p.SupplierName); return { success: true, message: "Supplier saved successfully." }; }
+      case "addSupplier": { const _scSnap = await db.collection("suppliers").get(); const _scUsed = new Set(); _scSnap.docs.forEach(function (d) { const c = (d.data() || {}).SupplierCode; if (c) _scUsed.add(c); }); const _scCode = makeSupplierCode(p.SupplierName, _scUsed); const r = await genericAdd("Supplier", { SupplierName: p.SupplierName, SupplierCode: _scCode, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); await auditLog(p.CreatedBy, "Added Supplier", "Suppliers", r.id, p.SupplierName + " (" + _scCode + ")"); return { success: true, message: "Supplier saved successfully. ID: " + _scCode }; }
       case "updateSupplier": { const oldN = await oldNameOf("Supplier", p, "SupplierName"); const ok = await genericUpdate("Supplier", p, { SupplierName: p.SupplierName, ContactPerson: p.ContactPerson, ContactNumber: p.ContactNumber, MaterialType: p.MaterialType }); if (!ok) return { success: false, message: "Supplier not found." }; const moved = await cascadeRename("Supplier", oldN, p.SupplierName); await auditLog(p.CreatedBy, "Updated Supplier", "Suppliers", p.SupplierID, p.SupplierName + (moved ? " (renamed from " + oldN + ", " + moved + " entries)" : "")); return { success: true, renamed: moved > 0 || (oldN && oldN !== p.SupplierName), oldName: oldN, message: "Supplier updated successfully." + (moved ? " " + moved + " entries moved to the new name." : "") }; }
       case "deleteSupplier": await genericDelete("Supplier", p.SupplierID); await auditLog(p.CreatedBy, "Deleted Supplier", "Suppliers", p.SupplierID, p.SupplierName || ""); return { success: true, message: "Supplier deleted successfully." };
 
       case "getTransactions": return { success: true, data: await colToArray("transactions") };
-      case "addTransaction": { const fareType = p.FareType === "Self" ? "Self" : (p.FareType === "Other" ? "Other" : "Supplier"); const fare = fareType === "Other" ? 0 : (Number(p.Fare) || 0); const materialAmount = Number(p.Quantity) * Number(p.Rate); const fareAmount = Number(p.Quantity) * fare; const value = materialAmount + (fareType === "Supplier" ? fareAmount : 0); const otherFare = { FareSupplier: fareType === "Other" ? (p.FareSupplier || "") : "", OtherFareAmount: fareType === "Other" ? (Number(p.FareTotal) || 0) : 0 }; const r = await genericAdd("Transaction", { FareSupplier: otherFare.FareSupplier, OtherFareAmount: otherFare.OtherFareAmount, Date: p.Date, Time: p.Time || "", Supplier: p.Supplier, VehicleNumber: p.VehicleNumber, Material: p.Material, Quantity: p.Quantity, Unit: p.Unit, Rate: p.Rate, Fare: fare, FareType: fareType, MaterialAmount: materialAmount, FareAmount: fareAmount, Value: value, Site: p.Site, Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await syncFareLink(r.id, p); await auditLog(p.CreatedBy, "Added Supplier Transaction", "SupplierTransactions", r.id, p.Supplier + " ₹" + value); return { success: true, message: "Transaction saved successfully.", data: { Value: value } }; }
-      case "updateTransaction": { const fareType = p.FareType === "Self" ? "Self" : (p.FareType === "Other" ? "Other" : "Supplier"); const fare = fareType === "Other" ? 0 : (Number(p.Fare) || 0); const materialAmount = Number(p.Quantity) * Number(p.Rate); const fareAmount = Number(p.Quantity) * fare; const value = materialAmount + (fareType === "Supplier" ? fareAmount : 0); const otherFare = { FareSupplier: fareType === "Other" ? (p.FareSupplier || "") : "", OtherFareAmount: fareType === "Other" ? (Number(p.FareTotal) || 0) : 0 }; const ok = await genericUpdate("Transaction", { SLNo: p.SLNo }, { FareSupplier: otherFare.FareSupplier, OtherFareAmount: otherFare.OtherFareAmount, Date: p.Date, Time: p.Time || "", Supplier: p.Supplier, VehicleNumber: p.VehicleNumber, Material: p.Material, Quantity: p.Quantity, Unit: p.Unit, Rate: p.Rate, Fare: fare, FareType: fareType, MaterialAmount: materialAmount, FareAmount: fareAmount, Value: value, Site: p.Site, Remarks: p.Remarks }); if (!ok) return { success: false, message: "Transaction not found." }; if (!p.FareLinkOf) await syncFareLink(p.SLNo, p); await auditLog(p.CreatedBy, "Updated Supplier Transaction", "SupplierTransactions", p.SLNo, p.Supplier + " ₹" + value); return { success: true, message: "Transaction updated successfully." }; }
+      case "addTransaction": { const fareType = p.FareType === "Self" ? "Self" : (p.FareType === "Other" ? "Other" : "Supplier"); const fare = fareType === "Other" ? 0 : (Number(p.Fare) || 0); const materialAmount = Number(p.Quantity) * Number(p.Rate); const fareQty = Number(p.FareQty) > 0 ? Number(p.FareQty) : Number(p.Quantity); const fareAmount = fareQty * fare; const value = materialAmount + (fareType === "Supplier" ? fareAmount : 0); const otherFare = { FareSupplier: fareType === "Other" ? (p.FareSupplier || "") : "", OtherFareAmount: fareType === "Other" ? (Number(p.FareTotal) || 0) : 0 }; const r = await genericAdd("Transaction", { FareSupplier: otherFare.FareSupplier, OtherFareAmount: otherFare.OtherFareAmount, Date: p.Date, Time: p.Time || "", Supplier: p.Supplier, VehicleNumber: p.VehicleNumber, Material: p.Material, Quantity: p.Quantity, Unit: p.Unit, Rate: p.Rate, Fare: fare, FareQty: Number(p.FareQty) || 0, FareUnit: p.FareUnit || "", FareType: fareType, MaterialAmount: materialAmount, FareAmount: fareAmount, Value: value, Site: p.Site, Remarks: p.Remarks || "", CreatedBy: p.CreatedBy || "" }); await syncFareLink(r.id, p); await auditLog(p.CreatedBy, "Added Supplier Transaction", "SupplierTransactions", r.id, p.Supplier + " ₹" + value); return { success: true, message: "Transaction saved successfully.", data: { Value: value } }; }
+      case "updateTransaction": { const fareType = p.FareType === "Self" ? "Self" : (p.FareType === "Other" ? "Other" : "Supplier"); const fare = fareType === "Other" ? 0 : (Number(p.Fare) || 0); const materialAmount = Number(p.Quantity) * Number(p.Rate); const fareQty = Number(p.FareQty) > 0 ? Number(p.FareQty) : Number(p.Quantity); const fareAmount = fareQty * fare; const value = materialAmount + (fareType === "Supplier" ? fareAmount : 0); const otherFare = { FareSupplier: fareType === "Other" ? (p.FareSupplier || "") : "", OtherFareAmount: fareType === "Other" ? (Number(p.FareTotal) || 0) : 0 }; const ok = await genericUpdate("Transaction", { SLNo: p.SLNo }, { FareSupplier: otherFare.FareSupplier, OtherFareAmount: otherFare.OtherFareAmount, Date: p.Date, Time: p.Time || "", Supplier: p.Supplier, VehicleNumber: p.VehicleNumber, Material: p.Material, Quantity: p.Quantity, Unit: p.Unit, Rate: p.Rate, Fare: fare, FareQty: Number(p.FareQty) || 0, FareUnit: p.FareUnit || "", FareType: fareType, MaterialAmount: materialAmount, FareAmount: fareAmount, Value: value, Site: p.Site, Remarks: p.Remarks }); if (!ok) return { success: false, message: "Transaction not found." }; if (!p.FareLinkOf) await syncFareLink(p.SLNo, p); await auditLog(p.CreatedBy, "Updated Supplier Transaction", "SupplierTransactions", p.SLNo, p.Supplier + " ₹" + value); return { success: true, message: "Transaction updated successfully." }; }
       case "deleteTransaction": await genericDelete("Transaction", p.SLNo); await syncFareLink(p.SLNo, {}); await auditLog(p.CreatedBy, "Deleted Transaction", "SupplierTransactions", p.SLNo, ""); return { success: true, message: "Transaction deleted successfully." };
 
       case "getPayments": return { success: true, data: await colToArray("payments") };

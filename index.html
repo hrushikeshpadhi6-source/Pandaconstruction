@@ -18,7 +18,7 @@
   select, input, button { font-family: 'Manrope', sans-serif; }
   ::placeholder { color: var(--muted2, #6f6e6b); }
   [data-app-theme="light"] { --bg:#f5f4f0; --sidebar:#ffffff; --surface:#ffffff; --border:#e2e0da; --border-soft:#eae8e2; --text:#1c1a16; --muted:#6b6862; --muted2:#8f8c86; --chip:#efece4; }
-  [data-app-theme="dark"] { --bg:#0e0e10; --sidebar:#151517; --surface:#1c1c1f; --border:#2b2b2f; --border-soft:#232326; --text:#f2f0ec; --muted:#9b9a97; --muted2:#6f6e6b; --chip:#2b2b2f; --gold:#e8c766; }
+  [data-app-theme="dark"] { --bg:#0e1420; --sidebar:#141b2a; --surface:#19202e; --border:#2a3447; --border-soft:#222b3b; --text:#e8ebf0; --muted:#8b96a8; --muted2:#667085; --chip:#222b3b; --gold:#d9b35c; }
   [data-app-theme="light"] { --gold:#d4af37; }
   table thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; }
   tbody:empty { display: block; }
@@ -288,7 +288,7 @@
                   <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">{{ grp.fieldsText }}</div>
                   <sc-for list="{{ grp.records }}" as="item" hint-placeholder-count="0">
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px solid var(--border-soft);">
-                      <span style="font-size:12px;">Entry</span>
+                      <button type="button" onClick="{{ item.onOpen }}" style="background:transparent;border:none;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">View entry →</button>
                       <button type="button" onClick="{{ item.onDelete }}" style="background:transparent;border:1px solid var(--border);color:#e2574c;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;">Delete</button>
                     </div>
                   </sc-for>
@@ -418,11 +418,14 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.suppliers }}">
+      <input type="text" value="{{ listSearch.suppliers }}" onChange="{{ onSearchSuppliers }}" placeholder="Search suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openSupplierModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Supplier</button></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
         <sc-for list="{{ supplierCards }}" as="sup" hint-placeholder-count="3">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
             <div style="font-weight:700;font-size:16px;margin-bottom:4px;">{{ sup.SupplierName }}</div>
+            <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:0.5px;margin-bottom:6px;">ID: {{ sup.SupplierCode }}</div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">{{ sup.ContactPerson }} · {{ sup.ContactNumber }}</div>
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--muted);">Purchase</span><span>{{ sup.purchase }}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--muted);">Paid</span><span>{{ sup.paid }}</span></div>
@@ -520,6 +523,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.siteDetail }}">
+      <button onClick="{{ goBack }}" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;margin-bottom:16px;">← Back</button>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div style="font-weight:800;font-size:20px;">{{ siteDetail.name }}</div>
         <div style="display:flex;gap:8px;">
@@ -780,10 +784,13 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.dieselSuppliers }}">
+      <input type="text" value="{{ listSearch.diesel }}" onChange="{{ onSearchDiesel }}" placeholder="Search diesel suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
         <sc-for list="{{ dieselSupplierCards }}" as="sup" hint-placeholder-count="3">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
-            <div style="font-weight:700;font-size:16px;margin-bottom:14px;">{{ sup.name }}</div>
+            <div style="font-weight:700;font-size:16px;margin-bottom:4px;">{{ sup.name }}</div>
+            <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:0.5px;margin-bottom:14px;">ID: {{ sup.code }}</div>
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--muted);">Diesel Cost</span><span>{{ sup.costFmt }}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--muted);">Paid</span><span>{{ sup.paidFmt }}</span></div>
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px;"><span style="color:var(--muted);">Outstanding</span><span style="color:{{ sup.outstandingColor }};font-weight:700;">{{ sup.outstandingFmt }}</span></div>
@@ -880,6 +887,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.vehicles }}">
+      <input type="text" value="{{ listSearch.vehicles }}" onChange="{{ onSearchVehicles }}" placeholder="Search vehicles..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;gap:8px;align-items:center;">
           <input type="date" value="{{ vehiclesSummaryFilter.from }}" onChange="{{ onVehiclesSummaryFrom }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-size:13px;" />
@@ -1144,6 +1153,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.sites }}">
+      <input type="text" value="{{ listSearch.sites }}" onChange="{{ onSearchSites }}" placeholder="Search sites..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
         <div style="color:var(--muted);font-size:13px;">{{ siteCount }} sites on record</div>
         <div style="display:flex;gap:8px;"><button onClick="{{ exportSitesExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button><button onClick="{{ exportSitesPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button><button onClick="{{ openSiteModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Site</button></div>
@@ -1171,6 +1182,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.materials }}">
+      <input type="text" value="{{ listSearch.materials }}" onChange="{{ onSearchMaterials }}" placeholder="Search materials..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openMaterialModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Material</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;">
@@ -1349,6 +1362,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.staff }}">
+      <input type="text" value="{{ listSearch.staff }}" onChange="{{ onSearchStaff }}" placeholder="Search staff..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openStaffModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Staff</button>
       </div>
@@ -1538,6 +1553,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.mistri }}">
+      <input type="text" value="{{ listSearch.mistri }}" onChange="{{ onSearchMistri }}" placeholder="Search mistri..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openMistriModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Mistri</button>
       </div>
@@ -1703,6 +1720,8 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.labour }}">
+      <input type="text" value="{{ listSearch.labour }}" onChange="{{ onSearchLabour }}" placeholder="Search labour..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openLabourModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Labour</button>
       </div>
@@ -2175,7 +2194,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.funds }}">
-      <div style="font-weight:700;font-size:15px;margin-bottom:12px;">Sukadev's Wallet (v4)</div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:12px;">Sukadev's Wallet</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:12px;">
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;"><div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Received</div><div style="font-size:22px;font-weight:700;color:#2e9e5b;">{{ sukadevWallet.receivedFmt }}</div></div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;"><div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Total Expenditure</div><div style="font-size:22px;font-weight:700;color:#e2574c;">{{ sukadevWallet.spentFmt }}</div></div>
@@ -3047,6 +3066,11 @@
             <input type="number" step="any" name="Rate" placeholder="Rate (₹)" required="true" defaultValue="{{ txDefaults.Rate }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
             <input type="number" step="any" name="Fare" placeholder="Fare per unit (₹, 0 if none)" defaultValue="{{ txDefaults.Fare }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           </div>
+          <div style="display:flex;gap:10px;">
+            <input type="number" step="any" name="FareQty" placeholder="Fare qty (optional, e.g. 400)" defaultValue="{{ txDefaults.FareQty }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
+            <input type="text" name="FareUnit" placeholder="Fare unit (e.g. ft)" defaultValue="{{ txDefaults.FareUnit }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
+          </div>
+          <div style="color:var(--muted2);font-size:11px;">Leave fare qty blank to charge fare by the material quantity above. Enter a fare qty (like 400 ft) to charge fare as fare qty times the fare rate.</div>
           <div>
             <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Vehicle fare paid to</label>
             <select name="FareType" defaultValue="{{ txDefaults.FareType }}" onChange="{{ onFareTypeChange }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;width:100%;box-sizing:border-box;"><option value="Supplier">Supplier vehicle (adds to supplier book)</option><option value="Self">Self / own vehicle (excluded from supplier book)</option><option value="Other">Other supplier's vehicle (fare goes to that supplier)</option></select>
@@ -3802,7 +3826,7 @@ class Component extends DCLogic {
     suppliers: [], transactions: [], payments: [], bf: [],
     dieselTx: [], dieselPayments: [], dieselBF: [],
     sites: [], materials: [], users: [], auditLog: [], siteTransfers: [],
-    staff: [], staffSalary: [], staffPayments: [], staffAttendance: [], staffBF: [], mistri: [], mistriDue: [], mistriPayments: [], mistriAdvances: [], mistriBF: [], labour: [], labourEntries: [], labourPayments: [], labourAdvances: [], labourBF: [], vehicles: [], vehicleDailyLog: [], apprTab: '', apprSel: {}, notifications: [], rejectedEntries: {}, cbFrom: '', cbTo: '', cbMonth: '', cbUser: '', cbOpen: {}, fundTransfers: [], siteAllocations: [], driverAllocations: [], siteExpenses: [], otherPayments: [], cementReceived: [], cementUsed: [], taskCompletions: [], duplicateReviews: [], dupPanelOpen: false, taskDate: '', attendanceDate: '', attendanceExportMonth: '', mobileNavOpen: false, labourEntryTypeUI: 'Daily',
+    staff: [], staffSalary: [], staffPayments: [], staffAttendance: [], staffBF: [], mistri: [], mistriDue: [], mistriPayments: [], mistriAdvances: [], mistriBF: [], labour: [], labourEntries: [], labourPayments: [], labourAdvances: [], labourBF: [], vehicles: [], vehicleDailyLog: [], apprTab: '', apprSel: {}, notifications: [], rejectedEntries: {}, cbFrom: '', cbTo: '', cbMonth: '', cbUser: '', cbOpen: {}, fundTransfers: [], siteAllocations: [], driverAllocations: [], siteExpenses: [], otherPayments: [], cementReceived: [], cementUsed: [], taskCompletions: [], duplicateReviews: [], dupPanelOpen: false, listSearch: {}, taskDate: '', attendanceDate: '', attendanceExportMonth: '', mobileNavOpen: false, labourEntryTypeUI: 'Daily',
     selectedSupplier: null, selectedMistri: null, selectedLabour: null, selectedSite: null, selectedDieselSupplier: null, selectedVehicle: null, selectedCementSite: null, modal: null, editRecord: null,
     dashFilters: { from: '', to: '', supplier: '', site: '', material: '', vehicle: '' },
     txPageFilters: { from: '', to: '', supplier: '', site: '', material: '', vehicle: '' },
@@ -4147,8 +4171,8 @@ class Component extends DCLogic {
     const wb = XLSX.utils.book_new();
     const cover = [['PANDA CONSTRUCTION'], ['AT/PO LANGALESWAR , BALASORE , PH-9938353942'], ['Labour Statement — ' + d.name], ['Range: ' + (d.filter.from || 'Start') + ' to ' + (d.filter.to || 'Today')], ['Generated: ' + new Date().toLocaleString('en-IN')], [], ['BF Balance', d.bfAmt], ['Total Net Due', d.due], ['Total Paid', d.paid], ['Outstanding', d.outstanding]];
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cover), 'Cover');
-    const entryAoa = [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Remarks', 'Net Amount']];
-    d.entryRows.forEach(function (r) { const extra = (Number(r.AdditionalAmount) || 0) + (Number(r.Fare) || 0); entryAoa.push([r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '', r.DailyPrice || '', extra || '', r.Remarks, r.NetAmount]); });
+    const entryAoa = [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Fare', 'Remarks', 'Net Amount']];
+    d.entryRows.forEach(function (r) { const extra = (Number(r.AdditionalAmount) || 0); const fareAmt = (Number(r.Fare) || 0); entryAoa.push([r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '', r.DailyPrice || '', extra || '', fareAmt || '', r.Remarks, r.NetAmount]); });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(entryAoa), 'Entries');
     const payAoa = [['Date', 'Site', 'Amount Paid', 'Method', 'Reference']];
     d.paymentRows.forEach(function (r) { payAoa.push([r.Date, r.Site, r.AmountPaid, r.PaymentMethod, r.ReferenceNumber]); });
@@ -4173,7 +4197,7 @@ class Component extends DCLogic {
     doc.setFontSize(10); doc.setFont(undefined, 'bold');
     doc.text('BF: ' + fmt(d.bfAmt), 40, y); doc.text('Total Due: ' + fmt(d.due), 160, y); doc.text('Paid: ' + fmt(d.paid), 300, y); doc.text('Discount: ' + fmt(d.discount || 0), 380, y); doc.text('Outstanding: ' + fmt(d.outstanding), 460, y); y += 16;
     doc.setFont(undefined, 'normal');
-    doc.autoTable({ startY: y + 6, head: [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Remarks', 'Net Amount']], body: d.entryRows.map(function (r) { const extra = (Number(r.AdditionalAmount) || 0) + (Number(r.Fare) || 0); return [r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '—', r.DailyPrice ? fmt(r.DailyPrice) : '—', extra ? fmt(extra) : '—', r.Remarks, fmt(r.NetAmount)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Fare', 'Remarks', 'Net Amount']], body: d.entryRows.map(function (r) { const extra = (Number(r.AdditionalAmount) || 0); const fareAmt = (Number(r.Fare) || 0); return [r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '—', r.DailyPrice ? fmt(r.DailyPrice) : '—', extra ? fmt(extra) : '—', fareAmt ? fmt(fareAmt) : '—', r.Remarks, fmt(r.NetAmount)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
     let y2 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Payments', 40, y2); y2 += 6;
     doc.autoTable({ startY: y2 + 4, head: [['Date', 'Site', 'Amount Paid', 'Discount', 'Method', 'Reference']], body: d.paymentRows.map(function (r) { return [r.Date, r.Site, fmt(r.AmountPaid), fmt(r.DiscountAmount || 0), r.PaymentMethod, r.ReferenceNumber]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
@@ -4586,7 +4610,7 @@ class Component extends DCLogic {
   computeDuplicateGroups(s) {
     const self = this;
     const reviewedKeys = new Set(s.duplicateReviews.map(function (r) { return r.Key; }));
-    const groupsFor = function (category, label, records, keyFn, fieldsFn, onDelete) {
+    const groupsFor = function (category, label, records, keyFn, fieldsFn, onDelete, onOpen) {
       const byKey = {};
       records.forEach(function (r) { const k = keyFn(r); if (!k) return; (byKey[k] = byKey[k] || []).push(r); });
       const out = [];
@@ -4594,21 +4618,21 @@ class Component extends DCLogic {
         const list = byKey[k];
         const fullKey = category + '|' + k;
         if (list.length > 1 && !reviewedKeys.has(fullKey)) {
-          out.push({ fullKey: fullKey, category: category, label: label, fieldsText: fieldsFn(list[0]), records: list.map(function (r) { return { rec: r, onDelete: function () { onDelete(r); } }; }), onMarkReviewed: function () { self.markDupReviewed(fullKey, category); } });
+          out.push({ fullKey: fullKey, category: category, label: label, fieldsText: fieldsFn(list[0]), records: list.map(function (r) { return { rec: r, onDelete: function () { onDelete(r); }, onOpen: function () { self.setState({ dupPanelOpen: false }); if (onOpen) onOpen(r); } }; }), onMarkReviewed: function () { self.markDupReviewed(fullKey, category); } });
         }
       });
       return out;
     };
     const fmtDate = function (r) { return r.Date || ''; };
     let groups = [];
-    groups = groups.concat(groupsFor('supplierTx', 'Supplier Transaction', s.transactions, function (r) { return r.VehicleNumber ? [r.Date, r.VehicleNumber, r.Quantity, r.Rate].join('::') : ''; }, function (r) { return fmtDate(r) + ' \u2022 Vehicle ' + r.VehicleNumber + ' \u2022 Qty ' + r.Quantity + ' \u2022 Rate ' + r.Rate; }, function (r) { self.deleteRecord('deleteTransaction', { SLNo: r.SLNo }, ''); }));
-    groups = groups.concat(groupsFor('supplierPay', 'Supplier Payment', s.payments, function (r) { return [r.Date, r.Supplier, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Supplier + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteRecord('deletePayment', { PaymentID: r.PaymentID }, ''); }));
-    groups = groups.concat(groupsFor('dieselTx', 'Diesel Transaction', s.dieselTx, function (r) { return r.VehicleNumber ? [r.Date, r.VehicleNumber, r.DieselQuantity].join('::') : ''; }, function (r) { return fmtDate(r) + ' \u2022 Vehicle ' + r.VehicleNumber + ' \u2022 Qty ' + r.DieselQuantity; }, function (r) { self.deleteRecord('deleteDieselTransaction', { SLNo: r.SLNo }, ''); }));
-    groups = groups.concat(groupsFor('dieselPay', 'Diesel Payment', s.dieselPayments, function (r) { return [r.Date, r.Supplier, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Supplier + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteRecord('deleteDieselPayment', { PaymentID: r.PaymentID }, ''); }));
-    groups = groups.concat(groupsFor('staffPay', 'Staff Payment', s.staffPayments, function (r) { return [r.Date, r.StaffName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.StaffName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteStaffPayment(r); }));
-    groups = groups.concat(groupsFor('mistriPay', 'Mistri Payment', s.mistriPayments, function (r) { return [r.Date, r.MistriName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.MistriName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteMistriPayment(r); }));
-    groups = groups.concat(groupsFor('labourPay', 'Labour Payment', s.labourPayments, function (r) { return [r.Date, r.LabourName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.LabourName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteLabourPayment(r); }));
-    groups = groups.concat(groupsFor('siteAlloc', 'Site Allocation', s.siteAllocations, function (r) { return [r.Date, r.Site, r.Amount].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Site + ' \u2022 \u20b9' + r.Amount; }, function (r) { self.deleteRecord('deleteSiteAllocation', { AllocationID: r.AllocationID }, ''); }));
+    groups = groups.concat(groupsFor('supplierTx', 'Supplier Transaction', s.transactions, function (r) { return r.VehicleNumber ? [r.Date, r.VehicleNumber, r.Quantity, r.Rate].join('::') : ''; }, function (r) { return fmtDate(r) + ' \u2022 Vehicle ' + r.VehicleNumber + ' \u2022 Qty ' + r.Quantity + ' \u2022 Rate ' + r.Rate; }, function (r) { self.deleteRecord('deleteTransaction', { SLNo: r.SLNo }, ''); }, function (r) { self.openSupplier(r.Supplier); }));
+    groups = groups.concat(groupsFor('supplierPay', 'Supplier Payment', s.payments, function (r) { return [r.Date, r.Supplier, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Supplier + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteRecord('deletePayment', { PaymentID: r.PaymentID }, ''); }, function (r) { self.openSupplier(r.Supplier); }));
+    groups = groups.concat(groupsFor('dieselTx', 'Diesel Transaction', s.dieselTx, function (r) { return r.VehicleNumber ? [r.Date, r.VehicleNumber, r.DieselQuantity].join('::') : ''; }, function (r) { return fmtDate(r) + ' \u2022 Vehicle ' + r.VehicleNumber + ' \u2022 Qty ' + r.DieselQuantity; }, function (r) { self.deleteRecord('deleteDieselTransaction', { SLNo: r.SLNo }, ''); }, function (r) { self.openDieselSupplier(r.Supplier); }));
+    groups = groups.concat(groupsFor('dieselPay', 'Diesel Payment', s.dieselPayments, function (r) { return [r.Date, r.Supplier, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Supplier + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteRecord('deleteDieselPayment', { PaymentID: r.PaymentID }, ''); }, function (r) { self.openDieselSupplier(r.Supplier); }));
+    groups = groups.concat(groupsFor('staffPay', 'Staff Payment', s.staffPayments, function (r) { return [r.Date, r.StaffName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.StaffName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteStaffPayment(r); }, function (r) { self.openStaffDetail(r.StaffName); }));
+    groups = groups.concat(groupsFor('mistriPay', 'Mistri Payment', s.mistriPayments, function (r) { return [r.Date, r.MistriName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.MistriName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteMistriPayment(r); }, function (r) { self.openMistriDetail(r.MistriName); }));
+    groups = groups.concat(groupsFor('labourPay', 'Labour Payment', s.labourPayments, function (r) { return [r.Date, r.LabourName, r.AmountPaid].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.LabourName + ' \u2022 \u20b9' + r.AmountPaid; }, function (r) { self.deleteLabourPayment(r); }, function (r) { self.openLabourDetail(r.LabourName); }));
+    groups = groups.concat(groupsFor('siteAlloc', 'Site Allocation', s.siteAllocations, function (r) { return [r.Date, r.Site, r.Amount].join('::'); }, function (r) { return fmtDate(r) + ' \u2022 ' + r.Site + ' \u2022 \u20b9' + r.Amount; }, function (r) { self.deleteRecord('deleteSiteAllocation', { AllocationID: r.AllocationID }, ''); }, function (r) { self.openSiteDetail(r.Site); }));
     return groups;
   }
   closeMobileNav() { this.setState({ mobileNavOpen: false }); }
@@ -4935,7 +4959,7 @@ class Component extends DCLogic {
     const f = e.target.elements;
     if (!f.Date.value || !f.Supplier.value || !f.Material.value.trim() || !f.Quantity.value || !f.Rate.value || !f.Site.value.trim()) { this.showToast('Please fill all required fields.'); return; }
     const ed = this.state.editRecord;
-    const payload = { Date: f.Date.value, Supplier: f.Supplier.value, VehicleNumber: f.VehicleNumber.value, Time: f.Time.value, Material: f.Material.value.trim(), Quantity: f.Quantity.value, Unit: f.Unit.value, Rate: f.Rate.value, Fare: f.Fare.value || 0, FareType: f.FareType.value || 'Supplier', FareSupplier: f.FareSupplier ? f.FareSupplier.value : '', FareTotal: f.FareTotal ? (f.FareTotal.value || 0) : 0, Site: f.Site.value.trim(), Remarks: f.Remarks.value, CreatedBy: this.currentUserName() };
+    const payload = { Date: f.Date.value, Supplier: f.Supplier.value, VehicleNumber: f.VehicleNumber.value, Time: f.Time.value, Material: f.Material.value.trim(), Quantity: f.Quantity.value, Unit: f.Unit.value, Rate: f.Rate.value, Fare: f.Fare.value || 0, FareQty: f.FareQty ? (f.FareQty.value || 0) : 0, FareUnit: f.FareUnit ? f.FareUnit.value : '', FareType: f.FareType.value || 'Supplier', FareSupplier: f.FareSupplier ? f.FareSupplier.value : '', FareTotal: f.FareTotal ? (f.FareTotal.value || 0) : 0, Site: f.Site.value.trim(), Remarks: f.Remarks.value, CreatedBy: this.currentUserName() };
 
     // Duplicate check: same date + time is the trigger; only then compare vehicle & weight.
     if (payload.Time) {
@@ -6868,14 +6892,22 @@ class Component extends DCLogic {
       return { label: name, value: bfAmt + cost - paid };
     }).filter(function (r) { return r.value !== 0; }).sort(function (a, b) { return b.value - a.value; });
     const dieselSupplierNames = Array.from(new Set(s.dieselTx.map(function (t) { return t.Supplier; }).concat(s.dieselBF.map(function (b) { return b.Supplier; })).concat(s.dieselPayments.map(function (p) { return p.Supplier; })))).filter(Boolean);
-    const dieselSupplierCards = dieselSupplierNames.map(function (name) {
+    const _dsUsed = new Set(); const _dsCode = {};
+    dieselSupplierNames.slice().sort(function (a, b) { return String(a).localeCompare(String(b)); }).forEach(function (nm) {
+      let letters = String(nm || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+      while (letters.length < 3) letters += 'X';
+      let n = 1, code;
+      do { code = letters + String(n).padStart(3, '0'); n++; } while (_dsUsed.has(code));
+      _dsUsed.add(code); _dsCode[nm] = code;
+    });
+    const dieselSupplierCards = dieselSupplierNames.filter(function (name) { const _q = String((s.listSearch||{}).diesel||'').trim().toLowerCase(); return !_q || String(name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (name) {
       const dbfDate = self.latestBFDateFor(s.dieselBF, name);
       const dbfAmt = self.latestBFFor(s.dieselBF, name);
       const dcost = self.sum(s.dieselTx.filter(function (t) { return t.Supplier === name && (!dbfDate || t.Date > dbfDate); }), 'Value');
       const dpayRows = s.dieselPayments.filter(function (p) { return p.Supplier === name && (!dbfDate || p.Date > dbfDate); });
       const dpaid = self.paidWithDiscount(dpayRows);
       const doutstanding = dbfAmt + dcost - dpaid;
-      return { name: name, costFmt: fmt(dcost), paidFmt: fmt(dpaid), outstandingFmt: fmt(doutstanding), outstandingColor: self.oc(doutstanding), onOpen: function () { self.openDieselSupplier(name); } };
+      return { name: name, code: _dsCode[name] || '', costFmt: fmt(dcost), paidFmt: fmt(dpaid), outstandingFmt: fmt(doutstanding), outstandingColor: self.oc(doutstanding), onOpen: function () { self.openDieselSupplier(name); } };
     });
     let dieselSupplierDetail = { name: '', bfFmt: fmt(0), bfMonth: '', costFmt: fmt(0), paidFmt: fmt(0), outstandingFmt: fmt(0), outstandingColor: 'var(--muted)', rows: [], payRows: [], bfRows: [], onAddBF: function () {} };
     if (s.selectedDieselSupplier) {
@@ -6965,7 +6997,7 @@ class Component extends DCLogic {
       const profit = income - dieselCost - driverFee - fooding - otherExpense;
       return { type: type, income: income, dieselCost: dieselCost, driverFee: driverFee, fooding: fooding, otherExpense: otherExpense, kmRun: kmRun, hoursRun: hoursRun, mileageFmt: mileageFmt, profit: profit, mileageRating: mileageRating, hourlyRate: Number(veh.HourlyRate) || 0, dailyFee: dailyFee, earliestDate: earliestDate };
     };
-    const vehicleCards = vehicleNames.map(function (vn) {
+    const vehicleCards = vehicleNames.filter(function (vn) { const _q = String((s.listSearch||{}).vehicles||'').trim().toLowerCase(); return !_q || String(vn||'').toLowerCase().indexOf(_q)!==-1; }).map(function (vn) {
       const veh = vehicleMasterFor(vn) || { VehicleNumber: vn };
       const fin = vehicleFinancials(vn);
       return {
@@ -7050,7 +7082,7 @@ class Component extends DCLogic {
     const unitOptions = ['TON', 'FT', 'KG', 'NOS', 'Other'];
     const paymentMethodOptions = ['Bank Transfer', 'Cheque', 'Cash', 'UPI', 'Other'];
 
-    const supplierCards = s.suppliers.map(function (sup) {
+    const supplierCards = s.suppliers.filter(function (sup) { const _q = String((s.listSearch||{}).suppliers||'').trim().toLowerCase(); return !_q || String(sup.SupplierName||'').toLowerCase().indexOf(_q)!==-1; }).map(function (sup) {
       const bfDate = self.latestBFDateFor(s.bf, sup.SupplierName);
       const purchase = self.sum(s.transactions.filter(function (t) { return t.Supplier === sup.SupplierName && (!bfDate || t.Date > bfDate); }), 'Value');
       const paid = self.paidWithDiscount(s.payments.filter(function (p) { return p.Supplier === sup.SupplierName && (!bfDate || p.Date > bfDate); }));
@@ -7111,7 +7143,7 @@ class Component extends DCLogic {
       }
     }
 
-    const materialAnalysis = s.materials.map(function (m) {
+    const materialAnalysis = s.materials.filter(function (m) { const _q = String((s.listSearch||{}).materials||'').trim().toLowerCase(); return !_q || String(m.MaterialName||'').toLowerCase().indexOf(_q)!==-1; }).map(function (m) {
       const rows = s.transactions.filter(function (t) { return String(t.Material || '').trim().toLowerCase() === String(m.MaterialName || '').trim().toLowerCase(); });
       const qty = self.sum(rows, 'Quantity');
       const value = self.sum(rows, 'Value');
@@ -7119,7 +7151,7 @@ class Component extends DCLogic {
       return Object.assign({}, m, { qty: qty, value: fmt(value), avgRate: fmt(avgRate), onEdit: function () { self.openModal('material', m); }, _rec: m, _mt: 'material', onDelete: function () { self.deleteMaterial(m); } });
     });
 
-    const siteRows = s.sites.map(function (site) {
+    const siteRows = s.sites.filter(function (site) { const _q = String((s.listSearch||{}).sites||'').trim().toLowerCase(); return !_q || String(site.SiteName||'').toLowerCase().indexOf(_q)!==-1; }).map(function (site) {
       const received = self.sum(s.siteAllocations.filter(function (a) { return a.Site === site.SiteName; }), 'Amount');
       const expend = self.siteOtherExpenditure(site.SiteName, s, '', '');
       const transferNet = self.siteTransferNet(site.SiteName, s, '', '');
@@ -7212,17 +7244,17 @@ class Component extends DCLogic {
     const staffOutstandingBreakdown = s.staff.map(function (st) {
       return { label: st.Name, value: self.staffFinancials(st, s, attendanceDeduped, curMonthKeyAll, hasSlipThisMonth).outstanding };
     }).filter(function (r) { return r.value !== 0; }).sort(function (a, b) { return b.value - a.value; });
-    const staffCards = s.staff.map(function (st) {
+    const staffCards = s.staff.filter(function (st) { const _q = String((s.listSearch||{}).staff||'').trim().toLowerCase(); return !_q || String(st.Name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (st) {
       const fin = self.staffFinancials(st, s, attendanceDeduped, curMonthKeyAll, hasSlipThisMonth);
       const rate = st.SalaryBasis === 'Daily' ? fmt(self.rateOn(st, todayStr)) + '/day' : fmt(st.MonthlyAmount) + '/month';
       return Object.assign({}, st, { rateFmt: rate, bfFmt: fmt(fin.bfAmt), monthEarnedFmt: fmt(fin.monthEarned), totalDueFmt: fmt(fin.due + fin.monthEarned), totalPaidFmt: fmt(fin.paid), outstandingFmt: fmt(fin.outstanding), outstandingColor: self.oc(fin.outstanding), onDelete: function () { self.deleteStaff(st); }, onView: function () { self.openStaffDetail(st.Name); }, onEdit: function () { self.openModal('staff', st); }, _rec: st, _mt: 'staff' });
     });
 
-    const mistriCards = s.mistri.map(function (m) {
+    const mistriCards = s.mistri.filter(function (m) { const _q = String((s.listSearch||{}).mistri||'').trim().toLowerCase(); return !_q || String(m.Name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (m) {
       const fin = self.mistriFinancials(m, s);
       return Object.assign({}, m, { bfFmt: fmt(fin.bfAmt), totalDueFmt: fmt(fin.due), totalPaidFmt: fmt(fin.paidTotal), outstandingFmt: fmt(fin.outstanding), outstandingColor: self.oc(fin.outstanding), onDelete: function () { self.deleteMistri(m); }, onView: function () { self.openMistriDetail(m.Name); }, onEdit: function () { self.openModal('mistri', m); }, _rec: m, _mt: 'mistri' });
     });
-    const labourCards = s.labour.map(function (l) {
+    const labourCards = s.labour.filter(function (l) { const _q = String((s.listSearch||{}).labour||'').trim().toLowerCase(); return !_q || String(l.Name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (l) {
       const fin = self.labourFinancials(l, s);
       return Object.assign({}, l, { bfFmt: fmt(fin.bfAmt), totalDueFmt: fmt(fin.due), totalPaidFmt: fmt(fin.paidTotal), outstandingFmt: fmt(fin.outstanding), outstandingColor: self.oc(fin.outstanding), onDelete: function () { self.deleteLabour(l); }, onView: function () { self.openLabourDetail(l.Name); }, onEdit: function () { self.openModal('labour', l); }, _rec: l, _mt: 'labour' });
     });
@@ -7659,7 +7691,7 @@ class Component extends DCLogic {
     const showStaffPicker = !s.selectedStaff;
     const isEditing = !!s.editRecord;
     const formKey = s.modal + ':' + (editRecordRaw.SLNo || editRecordRaw.PaymentID || editRecordRaw.SupplierID || editRecordRaw.SiteID || editRecordRaw.MaterialID || editRecordRaw.StaffID || editRecordRaw.SalaryID || editRecordRaw.MistriID || editRecordRaw.DueID || editRecordRaw.LabourID || editRecordRaw.EntryID || editRecordRaw.AdvanceID || editRecordRaw.Name || (editRecordRaw.Supplier ? editRecordRaw.Supplier + '|' + editRecordRaw.BFDate : 'new'));
-    const txDefaults = { Date: editRecordRaw.Date || todayStr, Time: editRecordRaw.Time || '', Supplier: editRecordRaw.Supplier || '', VehicleNumber: editRecordRaw.VehicleNumber || '', Material: editRecordRaw.Material || '', Quantity: editRecordRaw.Quantity != null ? editRecordRaw.Quantity : '', Unit: editRecordRaw.Unit || 'TON', Rate: editRecordRaw.Rate != null ? editRecordRaw.Rate : '', Fare: editRecordRaw.Fare != null ? editRecordRaw.Fare : 0, FareType: editRecordRaw.FareType || 'Supplier', FareSupplier: editRecordRaw.FareSupplier || '', FareTotal: editRecordRaw.OtherFareAmount != null ? editRecordRaw.OtherFareAmount : '', Site: editRecordRaw.Site || '', Remarks: editRecordRaw.Remarks || '' };
+    const txDefaults = { Date: editRecordRaw.Date || todayStr, Time: editRecordRaw.Time || '', Supplier: editRecordRaw.Supplier || '', VehicleNumber: editRecordRaw.VehicleNumber || '', Material: editRecordRaw.Material || '', Quantity: editRecordRaw.Quantity != null ? editRecordRaw.Quantity : '', Unit: editRecordRaw.Unit || 'TON', Rate: editRecordRaw.Rate != null ? editRecordRaw.Rate : '', Fare: editRecordRaw.Fare != null ? editRecordRaw.Fare : 0, FareQty: editRecordRaw.FareQty != null ? editRecordRaw.FareQty : '', FareUnit: editRecordRaw.FareUnit || '', FareType: editRecordRaw.FareType || 'Supplier', FareSupplier: editRecordRaw.FareSupplier || '', FareTotal: editRecordRaw.OtherFareAmount != null ? editRecordRaw.OtherFareAmount : '', Site: editRecordRaw.Site || '', Remarks: editRecordRaw.Remarks || '' };
     const payDefaults = { Date: editRecordRaw.Date || todayStr, Supplier: editRecordRaw.Supplier || '', AmountPaid: editRecordRaw.AmountPaid != null ? editRecordRaw.AmountPaid : '', DiscountAmount: editRecordRaw.DiscountAmount != null ? editRecordRaw.DiscountAmount : '', PaymentMethod: editRecordRaw.PaymentMethod || 'Bank Transfer', ReferenceNumber: editRecordRaw.ReferenceNumber || '', Site: editRecordRaw.Site || '', Remarks: editRecordRaw.Remarks || '', WalletUser: editRecordRaw.WalletUser || myName };
     const bfDefaults = { Supplier: editRecordRaw.Supplier || '', BFMonth: editRecordRaw.BFMonth || '', BFDate: editRecordRaw.BFDate || '2026-08-31', BFAmount: editRecordRaw.BFAmount != null ? editRecordRaw.BFAmount : '', Site: editRecordRaw.Site || '', Remarks: editRecordRaw.Remarks || '' };
     const personBFName = s.modal === 'staffBF' ? s.selectedStaff : (s.modal === 'labourBF' ? s.selectedLabour : s.selectedMistri);
@@ -7758,6 +7790,7 @@ class Component extends DCLogic {
       theme: s.theme, themeToggleLabel: s.theme === 'light' ? 'Dark Mode' : 'Light Mode', toggleTheme: this.toggleTheme.bind(this),
       handleLogin: this.handleLogin.bind(this), logout: this.logout.bind(this), goBack: this.goBack.bind(this), partyOutstanding: partyOutstanding, onPartyPickerChange: this.onPartyPickerChange.bind(this),
       dupGroups: dupGroups, dupCount: dupGroups.length, dupPanelOpen: s.dupPanelOpen, toggleDupPanel: this.toggleDupPanel.bind(this),
+      listSearch: s.listSearch || {}, onSearchSuppliers: this.setGenericFilter('listSearch', 'suppliers'), onSearchDiesel: this.setGenericFilter('listSearch', 'diesel'), onSearchVehicles: this.setGenericFilter('listSearch', 'vehicles'), onSearchSites: this.setGenericFilter('listSearch', 'sites'), onSearchMaterials: this.setGenericFilter('listSearch', 'materials'), onSearchStaff: this.setGenericFilter('listSearch', 'staff'), onSearchMistri: this.setGenericFilter('listSearch', 'mistri'), onSearchLabour: this.setGenericFilter('listSearch', 'labour'),
       dieselForIsVehicle: s.dieselForIsVehicle !== false, setDieselForVehicle: this.setDieselForVehicle.bind(this), setDieselForSite: this.setDieselForSite.bind(this),
       dieselForVehicleBtnStyle: dieselForToggleStyle(dieselForIsVehicleVal), dieselForSiteBtnStyle: dieselForToggleStyle(!dieselForIsVehicleVal),
       dieselForVehicleBtnLabel: dieselForIsVehicleVal ? '\u2713 Vehicle' : 'Vehicle', dieselForSiteBtnLabel: !dieselForIsVehicleVal ? '\u2713 Site' : 'Site',
