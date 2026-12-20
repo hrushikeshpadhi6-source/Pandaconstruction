@@ -153,6 +153,12 @@
     do { code = letters + String(n).padStart(3, "0"); n++; } while (used && used.has(code));
     return code;
   }
+  // Employee ID: "PC" + a unique running number, e.g. PC001, PC002.
+  function makeStaffCode(used) {
+    let n = 1, code;
+    do { code = "PC" + String(n).padStart(3, "0"); n++; } while (used && used.has(code));
+    return code;
+  }
   async function genericAdd(key, payload) {
     const m = MAP[key];
     const ctx = APPROVAL_CTX;
@@ -612,6 +618,16 @@
             db.collection("suppliers").doc(String(s2.SupplierID)).set({ SupplierCode: code }, { merge: true }).catch(function () {});
           });
         }
+        if ((out.staff || []).some(function (s2) { return !s2.StaffCode; })) {
+          const _stU = new Set();
+          out.staff.forEach(function (s2) { if (s2.StaffCode) _stU.add(s2.StaffCode); });
+          out.staff.slice().sort(function (a, b) { return String(a.StaffID).localeCompare(String(b.StaffID)); }).forEach(function (s2) {
+            if (s2.StaffCode) return;
+            let n = 1, code; do { code = "PC" + String(n).padStart(3, "0"); n++; } while (_stU.has(code));
+            _stU.add(code); s2.StaffCode = code;
+            db.collection("staff").doc(String(s2.StaffID)).set({ StaffCode: code }, { merge: true }).catch(function () {});
+          });
+        }
         out.loadedAt = new Date().toISOString();
         return out;
       }
@@ -706,8 +722,8 @@
       case "deleteMaterial": await genericDelete("Material", p.MaterialID); await auditLog(p.CreatedBy, "Deleted Material", "Materials", p.MaterialID, ""); return { success: true, message: "Material deleted successfully." };
 
       case "getStaff": return { success: true, data: await colToArray("staff") };
-      case "addStaff": { const r = await genericAdd("Staff", { Name: p.Name, Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); await auditLog(p.CreatedBy, "Added Staff", "Staff", r.id, p.Name); return { success: true, message: "Staff saved successfully." }; }
-      case "updateStaff": { const oldN = await oldNameOf("Staff", p, "Name"); const upd = { Name: p.Name, Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }; if (Array.isArray(p.RateHistory)) upd.RateHistory = p.RateHistory; const ok = await genericUpdate("Staff", p, upd); if (!ok) return { success: false, message: "Staff not found." }; const moved = await cascadeRename("Staff", oldN, p.Name); await auditLog(p.CreatedBy, "Updated Staff", "Staff", p.StaffID, p.Name + (moved ? " (renamed from " + oldN + ")" : "")); if (oldN && oldN !== p.Name) return { success: true, renamed: true, oldName: oldN, message: "Staff updated. " + moved + " entries moved to the new name." }; return { success: true, message: "Staff updated successfully." }; }
+      case "addStaff": { const _stSnap = await db.collection("staff").get(); const _stUsed = new Set(); _stSnap.docs.forEach(function (x) { const c = (x.data() || {}).StaffCode; if (c) _stUsed.add(c); }); const _stCode = makeStaffCode(_stUsed); const r = await genericAdd("Staff", { Name: p.Name, StaffCode: _stCode, JoiningDate: p.JoiningDate || "", Status: p.Status || "Active", Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }); await auditLog(p.CreatedBy, "Added Staff", "Staff", r.id, p.Name + " (" + _stCode + ")"); return { success: true, message: "Staff saved successfully. ID: " + _stCode }; }
+      case "updateStaff": { const oldN = await oldNameOf("Staff", p, "Name"); const upd = { Name: p.Name, JoiningDate: p.JoiningDate || "", Status: p.Status || "Active", Role: p.Role, ContactNumber: p.ContactNumber, SalaryBasis: p.SalaryBasis, MonthlyAmount: p.MonthlyAmount || 0, DailyRate: p.DailyRate || 0, BFAmount: p.BFAmount || 0 }; if (Array.isArray(p.RateHistory)) upd.RateHistory = p.RateHistory; const ok = await genericUpdate("Staff", p, upd); if (!ok) return { success: false, message: "Staff not found." }; const moved = await cascadeRename("Staff", oldN, p.Name); await auditLog(p.CreatedBy, "Updated Staff", "Staff", p.StaffID, p.Name + (moved ? " (renamed from " + oldN + ")" : "")); if (oldN && oldN !== p.Name) return { success: true, renamed: true, oldName: oldN, message: "Staff updated. " + moved + " entries moved to the new name." }; return { success: true, message: "Staff updated successfully." }; }
       case "deleteStaff": await genericDelete("Staff", p.StaffID); await auditLog(p.CreatedBy, "Deleted Staff", "Staff", p.StaffID, p.Name || ""); return { success: true, message: "Staff deleted successfully." };
 
       case "getStaffSalary": return { success: true, data: await colToArray("staffSalary") };

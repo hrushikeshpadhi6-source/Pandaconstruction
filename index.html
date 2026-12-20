@@ -440,7 +440,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.suppliers }}">
-      <input type="text" value="{{ listSearch.suppliers }}" onChange="{{ onSearchSuppliers }}" placeholder="Search suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.suppliers }}" onChange="{{ onSearchSuppliers }}" placeholder="Search suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearSuppliers }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openSupplierModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Supplier</button></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
@@ -806,7 +806,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.dieselSuppliers }}">
-      <input type="text" value="{{ listSearch.diesel }}" onChange="{{ onSearchDiesel }}" placeholder="Search diesel suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.diesel }}" onChange="{{ onSearchDiesel }}" placeholder="Search diesel suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearDiesel }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
         <sc-for list="{{ dieselSupplierCards }}" as="sup" hint-placeholder-count="3">
@@ -824,6 +824,7 @@
 
     <sc-if value="{{ viewIs.dieselSupplierDetail }}">
       <button onClick="{{ goBack }}" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;margin-bottom:20px;">← Back</button>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;"><button onClick="{{ dieselSupplierDetail.onExportExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button><button onClick="{{ dieselSupplierDetail.onExportPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
         <div><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">From</label><input type="date" value="{{ dieselSupDetailFilter.from }}" onChange="{{ onDieselSupDetailFrom }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;" /></div>
         <div><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">To</label><input type="date" value="{{ dieselSupDetailFilter.to }}" onChange="{{ onDieselSupDetailTo }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;" /></div>
@@ -909,7 +910,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.vehicles }}">
-      <input type="text" value="{{ listSearch.vehicles }}" onChange="{{ onSearchVehicles }}" placeholder="Search vehicles..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.vehicles }}" onChange="{{ onSearchVehicles }}" placeholder="Search vehicles..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearVehicles }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <div style="display:flex;gap:8px;align-items:center;">
@@ -1175,7 +1176,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.sites }}">
-      <input type="text" value="{{ listSearch.sites }}" onChange="{{ onSearchSites }}" placeholder="Search sites..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.sites }}" onChange="{{ onSearchSites }}" placeholder="Search sites..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearSites }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
         <div style="color:var(--muted);font-size:13px;">{{ siteCount }} sites on record</div>
@@ -1204,7 +1205,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.materials }}">
-      <input type="text" value="{{ listSearch.materials }}" onChange="{{ onSearchMaterials }}" placeholder="Search materials..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.materials }}" onChange="{{ onSearchMaterials }}" placeholder="Search materials..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearMaterials }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openMaterialModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Material</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -1384,7 +1385,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.staff }}">
-      <input type="text" value="{{ listSearch.staff }}" onChange="{{ onSearchStaff }}" placeholder="Search staff..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.staff }}" onChange="{{ onSearchStaff }}" placeholder="Search staff..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearStaff }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openStaffModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Staff</button>
@@ -1406,7 +1407,7 @@
           <tbody>
             <sc-for list="{{ staffCards }}" as="r" hint-placeholder-count="3">
               <tr>
-                <td style="padding:12px;font-size:12px;font-weight:500;border-bottom:1px solid var(--border-soft);white-space:nowrap;font-weight:600;cursor:pointer;color:var(--gold);" onClick="{{ r.onView }}">{{ r.Name }}</td>
+                <td style="padding:12px;font-size:12px;font-weight:500;border-bottom:1px solid var(--border-soft);white-space:nowrap;font-weight:600;cursor:pointer;color:var(--gold);" onClick="{{ r.onView }}">{{ r.Name }} <span style="color:var(--muted2);font-weight:700;font-size:10px;">{{ r.StaffCode }}</span><sc-if value="{{ r.isResigned }}"> <span style="color:#e2574c;font-size:10px;font-weight:700;border:1px solid #e2574c;border-radius:8px;padding:1px 6px;">RESIGNED</span></sc-if></td>
                 <td style="padding:12px;font-size:12px;font-weight:500;border-bottom:1px solid var(--border-soft);white-space:nowrap;">{{ r.Role }}</td>
                 <td style="padding:12px;font-size:12px;font-weight:500;border-bottom:1px solid var(--border-soft);white-space:nowrap;">{{ r.ContactNumber }}</td>
                 <td style="padding:12px;font-size:12px;font-weight:500;border-bottom:1px solid var(--border-soft);white-space:nowrap;">{{ r.SalaryBasis }}</td>
@@ -1575,7 +1576,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.mistri }}">
-      <input type="text" value="{{ listSearch.mistri }}" onChange="{{ onSearchMistri }}" placeholder="Search mistri..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.mistri }}" onChange="{{ onSearchMistri }}" placeholder="Search mistri..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearMistri }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openMistriModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Mistri</button>
@@ -1742,7 +1743,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.labour }}">
-      <input type="text" value="{{ listSearch.labour }}" onChange="{{ onSearchLabour }}" placeholder="Search labour..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.labour }}" onChange="{{ onSearchLabour }}" placeholder="Search labour..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearLabour }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
         <button onClick="{{ openLabourModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Labour</button>
@@ -3009,7 +3010,7 @@
         <div style="font-weight:700;">Change History <span style="color:var(--muted);font-weight:400;font-size:12px;">(owners only — who changed what, and when)</span></div>
         <button type="button" onClick="{{ onLoadAudit }}" style="background:var(--gold);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">{{ auditBtnLabel }}</button>
       </div>
-      <input type="text" value="{{ listSearch.audit }}" onChange="{{ onSearchAudit }}" placeholder="Search change history..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
+      <div style="position:relative;margin-bottom:12px;"><input type="text" value="{{ listSearch.audit }}" onChange="{{ onSearchAudit }}" placeholder="Search change history..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 36px 10px 14px;font-size:14px;margin-bottom:0;box-sizing:border-box;" /><button type="button" onClick="{{ onClearAudit }}" title="Clear search" style="position:absolute;right:6px;top:7px;background:transparent;border:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 8px;font-family:inherit;">×</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
         <table style="width:100%;border-collapse:collapse;min-width:640px;">
           <thead><tr>
@@ -3114,13 +3115,12 @@
           </div>
           <div style="display:flex;gap:10px;">
             <input type="number" step="any" name="Rate" placeholder="Rate (₹)" required="true" defaultValue="{{ txDefaults.Rate }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
-            <input type="number" step="any" name="Fare" placeholder="Fare per unit (₹, 0 if none)" defaultValue="{{ txDefaults.Fare }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
+            <input type="number" step="any" name="Fare" placeholder="Fare rate per ft (₹, 0 if none)" defaultValue="{{ txDefaults.Fare }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           </div>
           <div style="display:flex;gap:10px;">
-            <input type="number" step="any" name="FareQty" placeholder="Fare qty (optional, e.g. 400)" defaultValue="{{ txDefaults.FareQty }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
-            <input type="text" name="FareUnit" placeholder="Fare unit (e.g. ft)" defaultValue="{{ txDefaults.FareUnit }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
+            <input type="number" step="any" name="FareQty" placeholder="Distance in ft (e.g. 400)" defaultValue="{{ txDefaults.FareQty }}" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           </div>
-          <div style="color:var(--muted2);font-size:11px;">Leave fare qty blank to charge fare by the material quantity above. Enter a fare qty (like 400 ft) to charge fare as fare qty times the fare rate.</div>
+          <div style="color:var(--muted2);font-size:11px;">Fare is charged as fare rate times ft. Example: 30 per ft times 400 ft is ₹12,000. Put 0 as the fare rate if there is no fare.</div>
           <div>
             <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Vehicle fare paid to</label>
             <select name="FareType" defaultValue="{{ txDefaults.FareType }}" onChange="{{ onFareTypeChange }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;width:100%;box-sizing:border-box;"><option value="Supplier">Supplier vehicle (adds to supplier book)</option><option value="Self">Self / own vehicle (excluded from supplier book)</option><option value="Other">Other supplier's vehicle (fare goes to that supplier)</option></select>
@@ -3405,6 +3405,10 @@
           <input type="text" name="Name" placeholder="Staff Name" required="true" defaultValue="{{ staffDefaults.Name }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <input type="text" name="Role" placeholder="Role (e.g. Mason, Supervisor, Helper)" required="true" defaultValue="{{ staffDefaults.Role }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <input type="text" name="ContactNumber" placeholder="Contact Number" defaultValue="{{ staffDefaults.ContactNumber }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;"><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Joining date</label><input type="date" name="JoiningDate" defaultValue="{{ staffDefaults.JoiningDate }}" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" /></div>
+            <div style="flex:1;"><label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">Status</label><select name="Status" defaultValue="{{ staffDefaults.Status }}" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;"><option value="Active">Active</option><option value="Resigned">Resigned</option></select></div>
+          </div>
           <select name="SalaryBasis" defaultValue="{{ staffDefaults.SalaryBasis }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;">
             <option value="Monthly">Monthly</option>
             <option value="Daily">Daily</option>
@@ -4210,7 +4214,7 @@ class Component extends DCLogic {
     doc.autoTable({
       startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Sl', 'Date', 'Category', 'Detail', 'Remarks', 'Received', 'Sent']], body: body,
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 0: { halign: 'center' }, 5: { halign: 'right' }, 6: { halign: 'right' } }
     });
     doc.save('panda-construction-' + d.name.replace(/\s+/g, '-') + '-activity.pdf');
@@ -4247,13 +4251,13 @@ class Component extends DCLogic {
     doc.setFontSize(10); doc.setFont(undefined, 'bold');
     doc.text('BF: ' + fmt(d.bfAmt), 40, y); doc.text('Total Due: ' + fmt(d.due), 160, y); doc.text('Paid: ' + fmt(d.paid), 300, y); doc.text('Discount: ' + fmt(d.discount || 0), 380, y); doc.text('Outstanding: ' + fmt(d.outstanding), 460, y); y += 16;
     doc.setFont(undefined, 'normal');
-    doc.autoTable({ startY: y + 6, head: [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Fare', 'Remarks', 'Net Amount']], body: d.entryRows.map(function (r) { const extra = (Number(r.AdditionalAmount) || 0); const fareAmt = (Number(r.Fare) || 0); return [r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '—', r.DailyPrice ? fmt(r.DailyPrice) : '—', extra ? fmt(extra) : '—', fareAmt ? fmt(fareAmt) : '—', r.Remarks, fmt(r.NetAmount)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Date', 'Month', 'Type', 'Site', 'How Many', 'Rate', 'Extra', 'Fare', 'Remarks', 'Net Amount']], body: d.entryRows.map(function (r) { const extra = (Number(r.AdditionalAmount) || 0); const fareAmt = (Number(r.Fare) || 0); return [r.Date, r.Month, r.Type, r.Site, r.HowManyLabour || '—', r.DailyPrice ? fmt(r.DailyPrice) : '—', extra ? fmt(extra) : '—', fareAmt ? fmt(fareAmt) : '—', r.Remarks, fmt(r.NetAmount)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     let y2 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Payments', 40, y2); y2 += 6;
-    doc.autoTable({ startY: y2 + 4, head: [['Date', 'Site', 'Amount Paid', 'Discount', 'Method', 'Reference']], body: d.paymentRows.map(function (r) { return [r.Date, r.Site, fmt(r.AmountPaid), fmt(r.DiscountAmount || 0), r.PaymentMethod, r.ReferenceNumber]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y2 + 4, head: [['Date', 'Site', 'Amount Paid', 'Discount', 'Method', 'Reference']], body: d.paymentRows.map(function (r) { return [r.Date, r.Site, fmt(r.AmountPaid), fmt(r.DiscountAmount || 0), r.PaymentMethod, r.ReferenceNumber]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     let y3 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Advances', 40, y3); y3 += 6;
-    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Site', 'Amount', 'From', 'Remarks']], body: d.advanceRows.map(function (r) { return [r.Date, r.Site, fmt(r.Amount), r.From, r.Remarks]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Site', 'Amount', 'From', 'Remarks']], body: d.advanceRows.map(function (r) { return [r.Date, r.Site, fmt(r.Amount), r.From, r.Remarks]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-' + d.name.replace(/\s+/g, '-') + '-labour-statement.pdf');
   }
   exportMistriDetailExcel() {
@@ -4288,13 +4292,13 @@ class Component extends DCLogic {
     doc.setFontSize(10); doc.setFont(undefined, 'bold');
     doc.text('BF: ' + fmt(d.bfAmt), 40, y); doc.text('Total Due: ' + fmt(d.due), 160, y); doc.text('Paid: ' + fmt(d.paid), 300, y); doc.text('Discount: ' + fmt(d.discount || 0), 380, y); doc.text('Outstanding: ' + fmt(d.outstanding), 460, y); y += 16;
     doc.setFont(undefined, 'normal');
-    doc.autoTable({ startY: y + 6, head: [['Month', 'Site', 'Net Due']], body: d.dueRows.map(function (r) { return [r.Month, r.Site, fmt(r.NetDue)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Month', 'Site', 'Net Due']], body: d.dueRows.map(function (r) { return [r.Month, r.Site, fmt(r.NetDue)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     let y2 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Payments', 40, y2); y2 += 6;
-    doc.autoTable({ startY: y2 + 4, head: [['Date', 'Site', 'Amount Paid', 'Discount', 'Method', 'Reference']], body: d.paymentRows.map(function (r) { return [r.Date, r.Site, fmt(r.AmountPaid), fmt(r.DiscountAmount || 0), r.PaymentMethod, r.ReferenceNumber]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y2 + 4, head: [['Date', 'Site', 'Amount Paid', 'Discount', 'Method', 'Reference']], body: d.paymentRows.map(function (r) { return [r.Date, r.Site, fmt(r.AmountPaid), fmt(r.DiscountAmount || 0), r.PaymentMethod, r.ReferenceNumber]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     let y3 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Advances', 40, y3); y3 += 6;
-    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Site', 'Amount', 'From', 'Remarks']], body: d.advanceRows.map(function (r) { return [r.Date, r.Site, fmt(r.Amount), r.From, r.Remarks]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Site', 'Amount', 'From', 'Remarks']], body: d.advanceRows.map(function (r) { return [r.Date, r.Site, fmt(r.Amount), r.From, r.Remarks]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-' + d.name.replace(/\s+/g, '-') + '-mistri-statement.pdf');
   }
   exportTransactionsExcel() {
@@ -4329,7 +4333,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Date', 'Supplier', 'Vehicle', 'Material', 'Qty', 'Unit', 'Rate', 'Fare', 'Fare Type', 'Value', 'Site', 'Remarks']],
       body: rows.map(function (r) { return [r.Date, r.Supplier, r.VehicleNumber || '', r.Material, r.Quantity, r.Unit || '', self.fmtPdf(r.Rate), self.fmtPdf(r.Fare), r.FareType === 'Self' ? 'Self' : 'Supplier', self.fmtPdf(r.Value), r.Site || '', r.Remarks || '']; }).concat([['', '', '', '', '', '', '', '', '', self.fmtPdf(total), '', 'TOTAL']]),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 9: { halign: 'right' } }
     });
     doc.save('panda-construction-transactions.pdf');
@@ -4366,7 +4370,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Date', 'Supplier', 'Amount Paid', 'Discount', 'Method', 'Reference', 'Site', 'Remarks']],
       body: rows.map(function (r) { return [r.Date, r.Supplier, self.fmtPdf(r.AmountPaid), self.fmtPdf(r.DiscountAmount || 0), r.PaymentMethod || '', r.ReferenceNumber || '', r.Site || '', r.Remarks || '']; }).concat([['', '', self.fmtPdf(total), self.fmtPdf(totalDiscount), '', '', '', 'TOTAL']]),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' } }
     });
     doc.save('panda-construction-supplier-payments.pdf');
@@ -4390,7 +4394,7 @@ class Component extends DCLogic {
     doc.setFontSize(14); doc.setFont(undefined, 'bold'); doc.text('PANDA CONSTRUCTION', 120, y); y += 16;
     doc.setFontSize(9); doc.setFont(undefined, 'normal'); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y); y += 22;
     doc.setFontSize(12); doc.setFont(undefined, 'bold'); doc.text('Sites — Money & Cement Overview', 40, y); y += 16;
-    doc.autoTable({ startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 }, head: [['Site Name', 'Received', 'Expenditure', 'Balance', 'Cement Stock (bags)']], body: rows.map(function (r) { return [r.SiteName, this.fmtPdf(r._received), this.fmtPdf(r._expend), this.fmtPdf(r._balance), r.cementStock]; }, this), headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } } });
+    doc.autoTable({ startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 }, head: [['Site Name', 'Received', 'Expenditure', 'Balance', 'Cement Stock (bags)']], body: rows.map(function (r) { return [r.SiteName, this.fmtPdf(r._received), this.fmtPdf(r._expend), this.fmtPdf(r._balance), r.cementStock]; }, this), headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } } });
     doc.save('panda-construction-sites.pdf');
   }
   exportCementExcel() {
@@ -4412,7 +4416,7 @@ class Component extends DCLogic {
     doc.setFontSize(14); doc.setFont(undefined, 'bold'); doc.text('PANDA CONSTRUCTION', 120, y); y += 16;
     doc.setFontSize(9); doc.setFont(undefined, 'normal'); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y); y += 22;
     doc.setFontSize(12); doc.setFont(undefined, 'bold'); doc.text('Cement Stock by Site', 40, y); y += 16;
-    doc.autoTable({ startY: y + 6, head: [['Site', 'Received (bags)', 'Used (bags)', 'Stock (bags)']], body: rows.map(function (r) { return [r.SiteName, r.receivedBags, r.usedBags, r.stockBags]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Site', 'Received (bags)', 'Used (bags)', 'Stock (bags)']], body: rows.map(function (r) { return [r.SiteName, r.receivedBags, r.usedBags, r.stockBags]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-cement.pdf');
   }
   exportCementSiteDetailExcel() {
@@ -4434,7 +4438,7 @@ class Component extends DCLogic {
     doc.setFontSize(14); doc.setFont(undefined, 'bold'); doc.text('PANDA CONSTRUCTION', 120, y); y += 16;
     doc.setFontSize(9); doc.setFont(undefined, 'normal'); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y); y += 22;
     doc.setFontSize(12); doc.setFont(undefined, 'bold'); doc.text(d.name + ' — Cement', 40, y); y += 16;
-    doc.autoTable({ startY: y + 6, head: [['Date', 'Type', 'Bags', 'Amount', 'Party / Remarks']], body: d.txns.map(function (tx) { return [tx.Date, tx.Type, tx.Bags, tx.AmountFmt, tx.Detail]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Date', 'Type', 'Bags', 'Amount', 'Party / Remarks']], body: d.txns.map(function (tx) { return [tx.Date, tx.Type, tx.Bags, tx.AmountFmt, tx.Detail]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-' + d.name.replace(/\s+/g, '-') + '-cement.pdf');
   }
   exportDieselTxExcel() {
@@ -4465,7 +4469,7 @@ class Component extends DCLogic {
     let totalQty = 0, totalValue = 0;
     const body = d.rows.map(function (r) { totalQty += Number(r.DieselQuantity) || 0; totalValue += Number(r.Value) || 0; return [r.Date, r.Supplier, r.VehicleNumber || '', r.ChalanNumber || '', r.Time || '', Number(r.DieselQuantity) || 0, fmt(r.Rate), fmt(r.Value), r.Site || '', r.Driver || '']; });
     body.push(['', '', '', '', 'TOTAL', totalQty, '', fmt(totalValue), '', '']);
-    doc.autoTable({ startY: y + 6, head: [['Date', 'Fuel Station', 'Vehicle', 'Chalan No.', 'Time', 'Qty (L)', 'Rate', 'Value', 'Site', 'Driver']], body: body, styles: { fontSize: 7 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Date', 'Fuel Station', 'Vehicle', 'Chalan No.', 'Time', 'Qty (L)', 'Rate', 'Value', 'Site', 'Driver']], body: body, styles: { fontSize: 7 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-diesel-transactions.pdf');
   }
   exportStaffDetailExcel() {
@@ -4499,7 +4503,7 @@ class Component extends DCLogic {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(60, 60, 60);
     doc.text('Memo No.: ____________________', pageWidth - 40, 40, { align: 'right' });
     doc.text('Date: ____________________', pageWidth - 40, 56, { align: 'right' });
-    doc.setDrawColor(212, 175, 55); doc.setLineWidth(1.5);
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.5);
     doc.line(40, 78, pageWidth - 40, 78);
     doc.setDrawColor(230, 230, 230); doc.setLineWidth(0.75);
     doc.line(40, pageHeight - 60, pageWidth - 40, pageHeight - 60);
@@ -4533,15 +4537,15 @@ class Component extends DCLogic {
     let ay = y + 8;
     for (let i = 0; i < attSorted.length; i += perRow) {
       const chunk = attSorted.slice(i, i + perRow);
-      doc.autoTable({ startY: ay, head: [chunk.map(function (r) { return String(r.Date || '').slice(5); })], body: [chunk.map(function (r) { return statusAbbr(r.Status); })], styles: { fontSize: 7, halign: 'center', cellPadding: 3 }, headStyles: { fillColor: [212, 175, 55], fontSize: 6.5 }, margin: { left: 40, right: 40 } });
+      doc.autoTable({ startY: ay, head: [chunk.map(function (r) { return String(r.Date || '').slice(5); })], body: [chunk.map(function (r) { return statusAbbr(r.Status); })], styles: { fontSize: 7, halign: 'center', cellPadding: 3 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontSize: 6.5 }, margin: { left: 40, right: 40 } });
       ay = doc.lastAutoTable.finalY + 4;
     }
     let y2 = ay + 16;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Salary Slips', 40, y2); y2 += 6;
-    doc.autoTable({ startY: y2 + 4, head: [['Month', 'Basic', 'DA', 'Deductions', 'Net Salary']], body: (d.salaryRows || []).map(function (r) { return [r.Month || '', fmt(r.Basic), fmt(r.DA), fmt(r.Deductions), fmt(r.NetSalary)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y2 + 4, head: [['Month', 'Basic', 'DA', 'Deductions', 'Net Salary']], body: (d.salaryRows || []).map(function (r) { return [r.Month || '', fmt(r.Basic), fmt(r.DA), fmt(r.Deductions), fmt(r.NetSalary)]; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     let y3 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Payments', 40, y3); y3 += 6;
-    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Amount Paid', 'Method', 'Reference']], body: (d.paymentRows || []).map(function (r) { return [r.Date || '', fmt(r.AmountPaid), r.PaymentMethod || '', r.ReferenceNumber || '']; }), styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y3 + 4, head: [['Date', 'Amount Paid', 'Method', 'Reference']], body: (d.paymentRows || []).map(function (r) { return [r.Date || '', fmt(r.AmountPaid), r.PaymentMethod || '', r.ReferenceNumber || '']; }), styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-' + String(d.name || 'staff').replace(/\s+/g, '-') + '-staff-statement.pdf');
     } catch (e) { this.showToast('PDF export failed: ' + e.message); }
   }
@@ -4564,7 +4568,7 @@ class Component extends DCLogic {
     doc.setFontSize(14); doc.setFont(undefined, 'bold'); doc.text('PANDA CONSTRUCTION', 120, y); y += 16;
     doc.setFontSize(9); doc.setFont(undefined, 'normal'); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y); y += 22;
     doc.setFontSize(12); doc.setFont(undefined, 'bold'); doc.text('Site Balances', 40, y); y += 16;
-    doc.autoTable({ startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 }, headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } }, head: [['Site Name', 'Received', 'Total Expenditure', 'Balance']], body: rows.map(function (r) { return [r.SiteName, this.fmtPdf(r._received != null ? r._received : 0), this.fmtPdf(r._totalExpend != null ? r._totalExpend : 0), this.fmtPdf(r._balance != null ? r._balance : 0)]; }, this) });
+    doc.autoTable({ startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } }, head: [['Site Name', 'Received', 'Total Expenditure', 'Balance']], body: rows.map(function (r) { return [r.SiteName, this.fmtPdf(r._received != null ? r._received : 0), this.fmtPdf(r._totalExpend != null ? r._totalExpend : 0), this.fmtPdf(r._balance != null ? r._balance : 0)]; }, this) });
     doc.save('panda-construction-site-balances.pdf');
   }
   toggleAuthMode() { this.setState(function (s) { return { authMode: s.authMode === 'login' ? 'signup' : 'login', signupError: '', loginError: '' }; }); }
@@ -4760,10 +4764,10 @@ class Component extends DCLogic {
     const pageWidth = doc.internal.pageSize.getWidth();
     let y = 40;
     if (logo) { try { doc.addImage(logo, 'PNG', 40, 24, 60, 30); } catch (e) {} }
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(20, 20, 20); doc.text('PANDA CONSTRUCTION', 120, y + 10);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(37, 99, 235); doc.text('PANDA CONSTRUCTION', 120, y + 10);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 90, 90); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y + 24);
     y += 50;
-    doc.setDrawColor(212, 175, 55); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
     y += 20;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(20, 20, 20); doc.text('Supplier Statement — ' + name, 40, y);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 110, 110); doc.text('Range: ' + (d.filter.from || 'Start') + ' to ' + (d.filter.to || 'Today') + '  |  Generated: ' + new Date().toLocaleString('en-IN'), 40, y + 14);
@@ -4773,7 +4777,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 9, cellPadding: 6 },
       head: [['BF Balance', 'Material', 'Supplier Fare', 'Self Fare', 'Total', 'Paid', 'Discount', 'Outstanding']],
       body: [[this.fmtPdf(d.bfAmt), this.fmtPdf(d.materialN), this.fmtPdf(d.supplierFareN), this.fmtPdf(d.selfFareN), this.fmtPdf(d.purchaseN), this.fmtPdf(d.paidN), this.fmtPdf(d.discountN), this.fmtPdf(d.outstandingN)]],
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } }
     });
     y = doc.lastAutoTable.finalY + 24;
@@ -4783,7 +4787,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Date', 'Vehicle', 'Material', 'Qty', 'Unit', 'Rate', 'Fare Type', 'Value', 'Site']],
       body: d.allTxRaw.map(function (r) { return [r.Date, r.VehicleNumber || '', r.Material, r.Quantity, r.Unit || '', self.fmtPdf(r.Rate), r.FareType === 'Self' ? 'Self' : 'Supplier', self.fmtPdf(r.Value), r.Site || '']; }),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 3: { halign: 'right' }, 5: { halign: 'right' }, 7: { halign: 'right' } }
     });
     y = doc.lastAutoTable.finalY + 24;
@@ -4794,7 +4798,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Date', 'Amount Paid', 'Discount', 'Method', 'Reference', 'Remarks']],
       body: d.payRaw.map(function (r) { return [r.Date, self.fmtPdf(r.AmountPaid), self.fmtPdf(r.DiscountAmount || 0), r.PaymentMethod || '', r.ReferenceNumber || '', r.Remarks || '']; }),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' } }
     });
     y = doc.lastAutoTable.finalY + 24;
@@ -4805,7 +4809,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['BF Month', 'BF Date', 'BF Amount']],
       body: d.bfRaw.map(function (r) { return [r.BFMonth || '', r.BFDate || '', self.fmtPdf(r.BFAmount)]; }),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 2: { halign: 'right' } }
     });
 
@@ -4817,6 +4821,105 @@ class Component extends DCLogic {
       doc.text('Page ' + p + ' of ' + pageCount, pageWidth - 90, doc.internal.pageSize.getHeight() - 24);
     }
     doc.save('panda-construction-' + name.replace(/\s+/g, '-') + '-statement.pdf');
+  }
+  exportDieselSupplierExcel(name) {
+    const d = this._lastDieselSupplierDetail;
+    if (!d || d.name !== name) { alert('Open the diesel supplier first, then export.'); return; }
+    if (!window.XLSX) { alert('Excel library still loading — try again in a moment.'); return; }
+    const wb = XLSX.utils.book_new();
+    const summaryAoa = [['PANDA CONSTRUCTION'], ['AT/PO LANGALESWAR , BALASORE , PH-9938353942'], ['Diesel Supplier Statement - ' + name], ['Range: ' + (d.filter.from || 'Start') + ' to ' + (d.filter.to || 'Today')], ['Generated: ' + new Date().toLocaleString('en-IN')], [],
+      ['BF Balance', d.bfAmt], ['Diesel Cost', d.costN], ['Total Paid', d.paidN], ['Outstanding (BF + Cost - Paid)', d.outstandingN]];
+    const wsSummary = XLSX.utils.aoa_to_sheet(summaryAoa);
+    wsSummary['!cols'] = [{ wch: 30 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
+
+    const txAoa = [['Date', 'Vehicle', 'Quantity (L)', 'Rate', 'Value', 'Site', 'Remarks']];
+    d.txRaw.forEach(function (r) { txAoa.push([r.Date, r.VehicleNumber || '', Number(r.DieselQuantity) || 0, Number(r.Rate) || 0, Number(r.Value) || 0, r.Site || '', r.Remarks || '']); });
+    const wsTx = XLSX.utils.aoa_to_sheet(txAoa);
+    wsTx['!cols'] = [{ wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 16 }, { wch: 20 }];
+    XLSX.utils.book_append_sheet(wb, wsTx, 'Diesel Transactions');
+
+    const payAoa = [['Date', 'Amount Paid', 'Discount', 'Payment Method', 'Reference', 'Remarks']];
+    d.payRaw.forEach(function (r) { payAoa.push([r.Date, Number(r.AmountPaid) || 0, Number(r.DiscountAmount) || 0, r.PaymentMethod || '', r.ReferenceNumber || '', r.Remarks || '']); });
+    const wsPay = XLSX.utils.aoa_to_sheet(payAoa);
+    wsPay['!cols'] = [{ wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 16 }, { wch: 24 }];
+    XLSX.utils.book_append_sheet(wb, wsPay, 'Payments');
+
+    const bfAoa = [['BF Month', 'BF Date', 'BF Amount']];
+    d.bfRaw.forEach(function (r) { bfAoa.push([r.BFMonth || '', r.BFDate || '', Number(r.BFAmount) || 0]); });
+    const wsBF = XLSX.utils.aoa_to_sheet(bfAoa);
+    wsBF['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 14 }];
+    XLSX.utils.book_append_sheet(wb, wsBF, 'BF History');
+
+    XLSX.writeFile(wb, 'panda-construction-diesel-' + name.replace(/\s+/g, '-') + '-statement.xlsx');
+  }
+  async exportDieselSupplierPDF(name) {
+    const d = this._lastDieselSupplierDetail;
+    if (!d || d.name !== name) { alert('Open the diesel supplier first, then export.'); return; }
+    if (!window.jspdf) { alert('PDF library still loading — try again in a moment.'); return; }
+    const self = this;
+    const logo = await this.loadLogoDataUrl();
+    const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 40;
+    if (logo) { try { doc.addImage(logo, 'PNG', 40, 24, 60, 30); } catch (e) {} }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(37, 99, 235); doc.text('PANDA CONSTRUCTION', 120, y + 10);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 90, 90); doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y + 24);
+    y += 50;
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
+    y += 20;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(20, 20, 20); doc.text('Diesel Supplier Statement - ' + name, 40, y);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(110, 110, 110); doc.text('Range: ' + (d.filter.from || 'Start') + ' to ' + (d.filter.to || 'Today') + '  |  Generated: ' + new Date().toLocaleString('en-IN'), 40, y + 14);
+    y += 30;
+
+    doc.autoTable({
+      startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 9, cellPadding: 6 },
+      head: [['BF Balance', 'Diesel Cost', 'Total Paid', 'Outstanding']],
+      body: [[this.fmtPdf(d.bfAmt), this.fmtPdf(d.costN), this.fmtPdf(d.paidN), this.fmtPdf(d.outstandingN)]],
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+      columnStyles: { 0: { halign: 'right' }, 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } }
+    });
+    y = doc.lastAutoTable.finalY + 24;
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('Diesel Transactions', 40, y); y += 10;
+    doc.autoTable({
+      startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
+      head: [['Date', 'Vehicle', 'Qty', 'Rate', 'Value']],
+      body: d.txRaw.map(function (r) { return [r.Date, r.VehicleNumber || '', r.DieselQuantity != null ? r.DieselQuantity : '', self.fmtPdf(r.Rate), self.fmtPdf(r.Value)]; }),
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+      columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' } }
+    });
+    y = doc.lastAutoTable.finalY + 24;
+    if (y > doc.internal.pageSize.getHeight() - 150) { doc.addPage(); y = 40; }
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('Payments', 40, y); y += 10;
+    doc.autoTable({
+      startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
+      head: [['Date', 'Amount Paid', 'Discount', 'Method', 'Reference', 'Remarks']],
+      body: d.payRaw.map(function (r) { return [r.Date, self.fmtPdf(r.AmountPaid), self.fmtPdf(r.DiscountAmount || 0), r.PaymentMethod || '', r.ReferenceNumber || '', r.Remarks || '']; }),
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+      columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' } }
+    });
+    y = doc.lastAutoTable.finalY + 24;
+    if (y > doc.internal.pageSize.getHeight() - 120) { doc.addPage(); y = 40; }
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('BF History', 40, y); y += 10;
+    doc.autoTable({
+      startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
+      head: [['BF Month', 'BF Date', 'BF Amount']],
+      body: d.bfRaw.map(function (r) { return [r.BFMonth || '', r.BFDate || '', self.fmtPdf(r.BFAmount)]; }),
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+      columnStyles: { 2: { halign: 'right' } }
+    });
+
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= pageCount; p++) {
+      doc.setPage(p);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(140, 140, 140);
+      doc.text('Panda Construction - Site Support Management System', 40, doc.internal.pageSize.getHeight() - 24);
+      doc.text('Page ' + p + ' of ' + pageCount, pageWidth - 90, doc.internal.pageSize.getHeight() - 24);
+    }
+    doc.save('panda-construction-diesel-' + name.replace(/\s+/g, '-') + '-statement.pdf');
   }
   setAttendanceExportMonth(e) { this.setState({ attendanceExportMonth: e.target.value }); }
   setAttendanceExportMonthNum(e) {
@@ -5009,7 +5112,7 @@ class Component extends DCLogic {
     const f = e.target.elements;
     if (!f.Date.value || !f.Supplier.value || !f.Material.value.trim() || !f.Quantity.value || !f.Rate.value || !f.Site.value.trim()) { this.showToast('Please fill all required fields.'); return; }
     const ed = this.state.editRecord;
-    const payload = { Date: f.Date.value, Supplier: f.Supplier.value, VehicleNumber: f.VehicleNumber.value, Time: f.Time.value, Material: f.Material.value.trim(), Quantity: f.Quantity.value, Unit: f.Unit.value, Rate: f.Rate.value, Fare: f.Fare.value || 0, FareQty: f.FareQty ? (f.FareQty.value || 0) : 0, FareUnit: f.FareUnit ? f.FareUnit.value : '', FareType: f.FareType.value || 'Supplier', FareSupplier: f.FareSupplier ? f.FareSupplier.value : '', FareTotal: f.FareTotal ? (f.FareTotal.value || 0) : 0, Site: f.Site.value.trim(), Remarks: f.Remarks.value, CreatedBy: this.currentUserName() };
+    const payload = { Date: f.Date.value, Supplier: f.Supplier.value, VehicleNumber: f.VehicleNumber.value, Time: f.Time.value, Material: f.Material.value.trim(), Quantity: f.Quantity.value, Unit: f.Unit.value, Rate: f.Rate.value, Fare: f.Fare.value || 0, FareQty: f.FareQty ? (f.FareQty.value || 0) : 0, FareUnit: f.FareUnit ? f.FareUnit.value : 'ft', FareType: f.FareType.value || 'Supplier', FareSupplier: f.FareSupplier ? f.FareSupplier.value : '', FareTotal: f.FareTotal ? (f.FareTotal.value || 0) : 0, Site: f.Site.value.trim(), Remarks: f.Remarks.value, CreatedBy: this.currentUserName() };
 
     // Duplicate check: same date + time is the trigger; only then compare vehicle & weight.
     if (payload.Time) {
@@ -5115,7 +5218,7 @@ class Component extends DCLogic {
       startY: y + 6, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Date', 'Income', 'Diesel Cost', 'Driver Fee', 'KM Run', 'Net P/L']],
       body: d.dailyRows.map(function (r) { return [r.Date, r.incomeFmt, r.dieselCostFmt, r.driverFeeFmt, r.kmRun, r.netFmt]; }),
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 5: { halign: 'right' } }
     });
     doc.save('Vehicle-' + d.name.replace(/[^a-zA-Z0-9]/g, '') + '.pdf');
@@ -5146,7 +5249,7 @@ class Component extends DCLogic {
       startY: y, theme: 'grid', margin: { left: 40, right: 40 }, styles: { fontSize: 8, cellPadding: 5 },
       head: [['Vehicle', 'Driver', 'Type', 'Income', 'Diesel', 'Driver Fee', 'Fooding', 'Other Expense', 'Net P/L']],
       body: body,
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       columnStyles: { 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right' }, 8: { halign: 'right' } }
     });
     doc.save('panda-construction-vehicles-summary.pdf');
@@ -5262,7 +5365,7 @@ class Component extends DCLogic {
     const f = e.target.elements;
     if (!f.Name.value || !f.Role.value) { this.showToast('Name and Role are required.'); return; }
     const ed = this.state.editRecord;
-    const payload = { Name: f.Name.value, Role: f.Role.value, ContactNumber: f.ContactNumber.value, SalaryBasis: f.SalaryBasis.value, MonthlyAmount: f.MonthlyAmount.value || 0, DailyRate: f.DailyRate.value || 0, BFAmount: f.BFAmount.value || 0, CreatedBy: this.currentUserName() };
+    const payload = { Name: f.Name.value, JoiningDate: f.JoiningDate ? f.JoiningDate.value : '', Status: f.Status ? f.Status.value : 'Active', Role: f.Role.value, ContactNumber: f.ContactNumber.value, SalaryBasis: f.SalaryBasis.value, MonthlyAmount: f.MonthlyAmount.value || 0, DailyRate: f.DailyRate.value || 0, BFAmount: f.BFAmount.value || 0, CreatedBy: this.currentUserName() };
     if (ed) {
       payload.StaffID = ed.StaffID;
       const oldRate = Number(ed.DailyRate) || 0, newRate = Number(payload.DailyRate) || 0;
@@ -5585,13 +5688,13 @@ class Component extends DCLogic {
     doc.text('Range: ' + (ubf.from || 'Start') + ' to ' + (ubf.to || 'Today'), 40, y); y += 14;
     doc.text('Generated: ' + new Date().toLocaleString('en-IN'), 40, y); y += 10;
     const summaryBody = rows.map(function (r) { return [r.Name, fmt(r.receivedN), fmt(r.toSupplierN), fmt(r.toDieselN), fmt(r.toStaffN), fmt(r.toMistriN), fmt(r.toLabourN), fmt(r.toSiteN), fmt(r.balanceN)]; });
-    doc.autoTable({ startY: y + 6, head: [['User', 'Received', 'Supplier', 'Diesel', 'Staff', 'Mistri', 'Labour', 'Site', 'Balance']], body: summaryBody, styles: { fontSize: 7 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['User', 'Received', 'Supplier', 'Diesel', 'Staff', 'Mistri', 'Labour', 'Site', 'Balance']], body: summaryBody, styles: { fontSize: 7 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     const allTxns = [];
     rows.forEach(function (r) { r.txns.forEach(function (tx) { allTxns.push({ Sl: tx.Sl, Date: tx.Date, User: r.Name, Category: tx.Category, Detail: tx.Detail, Site: tx.Site || '', Method: tx.Method || '', ReceivedFmt: tx.Category === 'Received' ? fmt(tx.AmountN) : '', SentFmt: tx.Category === 'Received' ? '' : fmt(tx.AmountN) }); }); });
     allTxns.sort(function (a, b) { return (b.Date || '').localeCompare(a.Date || ''); });
     let y2 = doc.lastAutoTable.finalY + 20;
     doc.setFontSize(11); doc.setFont(undefined, 'bold'); doc.text('Date-wise Activity — All Users', 40, y2); y2 += 6;
-    doc.autoTable({ startY: y2 + 4, head: [['Sl', 'Date', 'User', 'Category', 'Detail', 'Site', 'Method', 'Received', 'Sent']], body: allTxns.map(function (t) { return [t.Sl, t.Date, t.User, t.Category, t.Detail, t.Site, t.Method, t.ReceivedFmt, t.SentFmt]; }), styles: { fontSize: 7 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y2 + 4, head: [['Sl', 'Date', 'User', 'Category', 'Detail', 'Site', 'Method', 'Received', 'Sent']], body: allTxns.map(function (t) { return [t.Sl, t.Date, t.User, t.Category, t.Detail, t.Site, t.Method, t.ReceivedFmt, t.SentFmt]; }), styles: { fontSize: 7 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-balance-by-user.pdf');
   }
   computeAllModuleTotals(from, to) {
@@ -5700,7 +5803,7 @@ class Component extends DCLogic {
       let total = 0; rows.forEach(function (r) { total += Number(r[amtIdx]) || 0; });
       const body = rows.map(function (r) { return r.map(function (v, i) { return i === amtIdx ? fmt(Number(v) || 0) : v; }); });
       body.push(data.cols.map(function (c, i) { return i === 0 ? 'TOTAL' : (i === amtIdx ? fmt(total) : ''); }));
-      doc.autoTable({ startY: y + 6, head: [data.cols], body: body, styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+      doc.autoTable({ startY: y + 6, head: [data.cols], body: body, styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     });
     doc.save('panda-construction-' + scope + '-wise-export.pdf');
   }
@@ -5738,7 +5841,7 @@ class Component extends DCLogic {
     const fmt = function (n) { return self.fmtPdf(n); };
     let total = 0; rows.forEach(function (r) { total += Number(r.Amount) || 0; });
     const body = rows.map(function (r) { return [r.Date, r.From, r.To, fmt(Number(r.Amount) || 0), r.PaymentMethod || '', r.Remarks || '']; });
-    doc.autoTable({ startY: y + 6, head: [['Date', 'From', 'To', 'Amount', 'Method', 'Remarks']], body: body, foot: [['TOTAL', '', '', fmt(total), '', '']], styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] }, footStyles: { fillColor: [245, 240, 220], textColor: [0, 0, 0], fontStyle: 'bold' } });
+    doc.autoTable({ startY: y + 6, head: [['Date', 'From', 'To', 'Amount', 'Method', 'Remarks']], body: body, foot: [['TOTAL', '', '', fmt(total), '', '']], styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] }, footStyles: { fillColor: [245, 240, 220], textColor: [0, 0, 0], fontStyle: 'bold' } });
     doc.save('panda-construction-fund-transfers.pdf');
   }
   async exportStaffPaymentsPDF() {
@@ -5760,7 +5863,7 @@ class Component extends DCLogic {
       head: [['Date', 'Staff Name', 'Amount Paid', 'Method', 'Reference', 'Remarks']],
       body: rows.map(function (r) { return [r.Date, r.StaffName, 'Rs. ' + (Number(r.AmountPaid) || 0).toLocaleString('en-IN'), r.PaymentMethod || '', r.ReferenceNumber || '', r.Remarks || '']; }),
       foot: [['TOTAL', '', 'Rs. ' + total.toLocaleString('en-IN'), '', '', '']],
-      theme: 'grid', styles: { fontSize: 9 }, headStyles: { fillColor: [212, 175, 55], textColor: [20, 20, 20] }, footStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0], fontStyle: 'bold' },
+      theme: 'grid', styles: { fontSize: 9 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] }, footStyles: { fillColor: [240, 240, 240], textColor: [0, 0, 0], fontStyle: 'bold' },
       margin: { left: 40, right: 40 }
     });
     doc.save('panda-construction-staff-payments.pdf');
@@ -5778,7 +5881,7 @@ class Component extends DCLogic {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 90, 90);
     doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y + 30);
     y += 56;
-    doc.setDrawColor(212, 175, 55); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
     y += 24;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(20, 20, 20);
     doc.text('SALARY SLIP \u2014 ' + sal.Month, 40, y);
@@ -5800,7 +5903,7 @@ class Component extends DCLogic {
       ],
       theme: 'grid',
       margin: { left: 40, right: 40 },
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       styles: { fontSize: 10, cellPadding: 8, overflow: 'linebreak' },
       columnStyles: { 1: { halign: 'right' }, 3: { halign: 'right' } }
     });
@@ -5825,7 +5928,7 @@ class Component extends DCLogic {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 90, 90);
     doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y + 30);
     y += 56;
-    doc.setDrawColor(212, 175, 55); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
     y += 24;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(20, 20, 20);
     doc.text('PAYMENT RECEIPT', 40, y);
@@ -5855,6 +5958,7 @@ class Component extends DCLogic {
   monthShortcutRange(v) { if (!v) return { from: '', to: '' }; const y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)); const last = new Date(y, m, 0).getDate(); const pad = function (n) { return String(n).padStart(2, '0'); }; return { from: v + '-01', to: y + '-' + pad(m) + '-' + pad(last) }; }
   setMonthShortcut(stateKey) { return function (e) { if (e.target.value === '') return; const range = e.target.value === 'all' ? { from: '', to: '' } : this.monthShortcutRange(e.target.value); this.setState(function (s) { const nf = Object.assign({}, s[stateKey] || {}, range); return (function () { const o = {}; o[stateKey] = nf; return o; })(); }); }.bind(this); }
   setGenericFilter(stateKey, key) { return function (e) { this.setState(function (s) { const nf = Object.assign({}, s[stateKey] || {}); nf[key] = e.target.value; return (function () { const o = {}; o[stateKey] = nf; return o; })(); }); }.bind(this); }
+  clearGenericFilter(stateKey, key) { const self = this; return function () { self.setState(function (s) { const nf = Object.assign({}, s[stateKey] || {}); nf[key] = ''; const o = {}; o[stateKey] = nf; return o; }); }; }
   clearFilterToAll(stateKey) { return function () { this.setState(function (s) { const nf = Object.assign({}, s[stateKey] || {}, { from: '', to: '' }); return (function () { const o = {}; o[stateKey] = nf; return o; })(); }); }.bind(this); }
   setActivityTrackerToday() { const t = new Date().toISOString().slice(0, 10); this.setState({ activityTrackerFilter: { from: t, to: t } }); }
   setStaffPaymentsFilter(key) { return function (e) { this.setState(function (s) { const nf = Object.assign({}, s.staffPaymentsFilter); nf[key] = e.target.value; return { staffPaymentsFilter: nf }; }); }.bind(this); }
@@ -5891,7 +5995,7 @@ class Component extends DCLogic {
     const body = txns.map(function (tx) { totalReceived += tx.Category === 'Received' ? tx.AmountN : 0; totalSent += tx.Category === 'Received' ? 0 : tx.AmountN; return [tx.Sl, tx.Date, tx.Category, tx.Detail, tx.Site || '', tx.Method || '', tx.Category === 'Received' ? fmt(tx.AmountN) : '', tx.Category === 'Received' ? '' : fmt(tx.AmountN)]; });
     body.push(['', '', '', '', '', 'TOTAL', fmt(totalReceived), fmt(totalSent)]);
     body.push(['', '', '', '', '', 'NET', '', fmt(totalSent - totalReceived)]);
-    doc.autoTable({ startY: y + 6, head: [['Sl', 'Date', 'Category', 'Detail', 'Site', 'Method', 'Received', 'Sent']], body: body, styles: { fontSize: 8 }, headStyles: { fillColor: [212, 175, 55] } });
+    doc.autoTable({ startY: y + 6, head: [['Sl', 'Date', 'Category', 'Detail', 'Site', 'Method', 'Received', 'Sent']], body: body, styles: { fontSize: 8 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] } });
     doc.save('panda-construction-' + name.replace(/\s+/g, '-') + '-transactions.pdf');
   }
   toggleSiteBalance(name) { this.setState(function (s) { return { expandedSiteBalance: s.expandedSiteBalance === name ? null : name }; }); }
@@ -6345,7 +6449,7 @@ class Component extends DCLogic {
     const pendingCount = all.filter(isPending).length + all.filter(isReq).length;
     const mySent = all.filter(function (x) { return mine(x) && isSent(x); }).length;
     return {
-      apprBadge: approver ? pendingCount : (unread + mySent), apprIsApprover: approver,
+      apprBadge: approver ? pendingCount : (unread + mySent), pendingCount: pendingCount, apprIsApprover: approver,
       apprTabs: apprTabs, apprItems: items, apprHasItems: items.length > 0, apprEmpty: tab !== 'notifs' && items.length === 0,
       apprShowBulk: approver && tab === 'pending' && items.length > 0, apprSelCount: selItems.length, apprBulkLabel: 'Approve selected (' + selItems.length + ')',
       apprSelectAll: function () { const o = {}; if (selItems.length < items.length) items.forEach(function (i) { o[i.key + ':' + i.id] = 1; }); self.setState({ apprSel: o }); },
@@ -6433,9 +6537,9 @@ class Component extends DCLogic {
       const st = { fontStyle: 'bold', fillColor: [240, 238, 232] };
       body.push([{ content: d.date + ' — Day Total', colSpan: 4, styles: st }].concat([d.inCash, d.inAC, d.received, d.outCash, d.outAC, d.spent, d.balCash, d.balAC, d.balance].map(function (v) { return { content: f(v), styles: st }; })));
     });
-    const tt = { fontStyle: 'bold', fillColor: [28, 26, 22], textColor: [255, 255, 255] };
+    const tt = { fontStyle: 'bold', fillColor: [37, 99, 235], textColor: [255, 255, 255] };
     body.push([{ content: 'TOTAL', colSpan: 4, styles: tt }].concat([c.tInC, c.tInA, c.totIn, c.tOutC, c.tOutA, c.totOut, c.closeCash, c.closeAC, c.closing].map(function (v) { return { content: f(v), styles: tt }; })));
-    doc.autoTable({ startY: y + 10, theme: 'grid', margin: { left: 24, right: 24 }, styles: { fontSize: 6.5, cellPadding: 3 }, headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right' }, 8: { halign: 'right' }, 9: { halign: 'right' }, 10: { halign: 'right' }, 11: { halign: 'right' }, 12: { halign: 'right' } }, head: [['Date', 'Category', 'Detail', 'Mode', 'Rcvd Cash', 'Rcvd A/C', 'Rcvd Total', 'Spent Cash', 'Spent A/C', 'Spent Total', 'Bal Cash', 'Bal A/C', 'Bal Total']], body: body });
+    doc.autoTable({ startY: y + 10, theme: 'grid', margin: { left: 24, right: 24 }, styles: { fontSize: 6.5, cellPadding: 3 }, headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' }, columnStyles: { 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right' }, 8: { halign: 'right' }, 9: { halign: 'right' }, 10: { halign: 'right' }, 11: { halign: 'right' }, 12: { halign: 'right' } }, head: [['Date', 'Category', 'Detail', 'Mode', 'Rcvd Cash', 'Rcvd A/C', 'Rcvd Total', 'Spent Cash', 'Spent A/C', 'Spent Total', 'Bal Cash', 'Bal A/C', 'Bal Total']], body: body });
     doc.save('panda-construction-cashbook-' + c.name.toLowerCase() + '.pdf');
   }
   computeWalletTotals(name) {
@@ -6757,7 +6861,7 @@ class Component extends DCLogic {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(90, 90, 90);
     doc.text('AT/PO LANGALESWAR , BALASORE , PH-9938353942', 120, y + 30);
     y += 56;
-    doc.setDrawColor(212, 175, 55); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
+    doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(40, y, pageWidth - 40, y);
     y += 20;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(20, 20, 20);
     doc.text(title, 40, y);
@@ -6781,7 +6885,7 @@ class Component extends DCLogic {
       head: head, body: body, startY: y,
       theme: 'grid',
       margin: { left: 40, right: 40 },
-      headStyles: { fillColor: [28, 26, 22], textColor: [255, 255, 255], fontStyle: 'bold' },
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
       styles: { fontSize: 9, cellPadding: 6, overflow: 'linebreak' },
       columnStyles: cols.reduce(function (acc, c, i) { if (c.type !== 'text') acc[i] = { halign: 'right' }; return acc; }, {}),
       didParseCell: function (data) {
@@ -6975,7 +7079,7 @@ class Component extends DCLogic {
         rows: s.dieselTx.filter(function (r) { return r.Supplier === dname; }).slice().sort(function (a, b) { return (b.Date || '').localeCompare(a.Date || ''); }).map(function (r) { return Object.assign({}, r, { ValueFmt: fmt(r.Value), RateFmt: fmt(r.Rate), onEdit: function () { self.openModal('dieselTx', r); }, _rec: r, _mt: 'dieselTx', onDelete: function () { self.deleteRecord('deleteDieselTransaction', { SLNo: r.SLNo }, 'dieselTx'); } }); }),
         payRows: s.dieselPayments.filter(function (r) { return r.Supplier === dname; }).slice().sort(function (a, b) { return (b.Date || '').localeCompare(a.Date || ''); }).map(function (r) { return Object.assign({}, r, { AmountPaidFmt: fmt(r.AmountPaid), DiscountAmountFmt: fmt(r.DiscountAmount || 0), onEdit: function () { self.openModal('dieselPayment', r); }, _rec: r, _mt: 'dieselPayment', onDelete: function () { self.deleteRecord('deleteDieselPayment', { PaymentID: r.PaymentID }, 'dieselPayments'); } }); }),
         bfRows: s.dieselBF.filter(function (r) { return r.Supplier === dname; }).slice().sort(function (a, b) { return (b.BFDate || '').localeCompare(a.BFDate || ''); }).map(function (r) { return Object.assign({}, r, { BFAmountFmt: fmt(r.BFAmount), onEdit: function () { self.openModal('dieselBF', r); }, _rec: r, _mt: 'dieselBF', onDelete: function () { if (r.Auto) { self.showToast('This BF is calculated automatically from last month. Add a BF for this month to override it.'); return; } self.deleteRecord('deleteDieselBF', { Supplier: r.Supplier, BFMonth: r.BFMonth, BFDate: r.BFDate }, 'dieselBF'); } }); }),
-        onAddBF: function () { self.openModal('dieselBF', null); }
+        onAddBF: function () { self.openModal('dieselBF', null); }, onExportPDF: function () { self.exportDieselSupplierPDF(dname); }, onExportExcel: function () { self.exportDieselSupplierExcel(dname); }
       };
       const ddf = s.dieselSupDetailFilter || {};
       if (ddf.from || ddf.to) {
@@ -6984,6 +7088,11 @@ class Component extends DCLogic {
           rows: dieselSupplierDetail.rows.filter(function (r) { return self.inRange(r.Date, ddf.from, ddf.to); }),
           payRows: dieselSupplierDetail.payRows.filter(function (r) { return self.inRange(r.Date, ddf.from, ddf.to); }) });
       }
+      var _dpd = (ddf.from || ddf.to) ? self.periodStatement('diesel', { Name: dname }, ddf.from, ddf.to) : null;
+      self._lastDieselSupplierDetail = { name: dname, filter: ddf, bfAmt: _dpd ? _dpd.open : dbfAmt2, costN: _dpd ? _dpd.add : dcost2, paidN: _dpd ? _dpd.paid : dpaid2, outstandingN: _dpd ? _dpd.close : doutstanding2,
+        txRaw: s.dieselTx.filter(function (r) { return r.Supplier === dname && (!(ddf.from || ddf.to) || self.inRange(r.Date, ddf.from, ddf.to)); }).slice().sort(function (a, b) { return (a.Date || '').localeCompare(b.Date || ''); }),
+        payRaw: s.dieselPayments.filter(function (r) { return r.Supplier === dname && (!(ddf.from || ddf.to) || self.inRange(r.Date, ddf.from, ddf.to)); }).slice().sort(function (a, b) { return (a.Date || '').localeCompare(b.Date || ''); }),
+        bfRaw: s.dieselBF.filter(function (r) { return r.Supplier === dname; }).slice().sort(function (a, b) { return (a.BFDate || '').localeCompare(b.BFDate || ''); }) };
     }
     // Vehicle Management. Three vehicle types, three income models:
     // Truck: income = "Self" fare-type supplier transactions (using our own truck instead of a
@@ -7298,7 +7407,7 @@ class Component extends DCLogic {
     const staffCards = s.staff.filter(function (st) { const _q = String((s.listSearch||{}).staff||'').trim().toLowerCase(); return !_q || String(st.Name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (st) {
       const fin = self.staffFinancials(st, s, attendanceDeduped, curMonthKeyAll, hasSlipThisMonth);
       const rate = st.SalaryBasis === 'Daily' ? fmt(self.rateOn(st, todayStr)) + '/day' : fmt(st.MonthlyAmount) + '/month';
-      return Object.assign({}, st, { rateFmt: rate, bfFmt: fmt(fin.bfAmt), monthEarnedFmt: fmt(fin.monthEarned), totalDueFmt: fmt(fin.due + fin.monthEarned), totalPaidFmt: fmt(fin.paid), outstandingFmt: fmt(fin.outstanding), outstandingColor: self.oc(fin.outstanding), onDelete: function () { self.deleteStaff(st); }, onView: function () { self.openStaffDetail(st.Name); }, onEdit: function () { self.openModal('staff', st); }, _rec: st, _mt: 'staff' });
+      return Object.assign({}, st, { isResigned: st.Status === 'Resigned', rateFmt: rate, bfFmt: fmt(fin.bfAmt), monthEarnedFmt: fmt(fin.monthEarned), totalDueFmt: fmt(fin.due + fin.monthEarned), totalPaidFmt: fmt(fin.paid), outstandingFmt: fmt(fin.outstanding), outstandingColor: self.oc(fin.outstanding), onDelete: function () { self.deleteStaff(st); }, onView: function () { self.openStaffDetail(st.Name); }, onEdit: function () { self.openModal('staff', st); }, _rec: st, _mt: 'staff' });
     });
 
     const mistriCards = s.mistri.filter(function (m) { const _q = String((s.listSearch||{}).mistri||'').trim().toLowerCase(); return !_q || String(m.Name||'').toLowerCase().indexOf(_q)!==-1; }).map(function (m) {
@@ -7311,7 +7420,7 @@ class Component extends DCLogic {
     });
 
     const toolDateResolved = s.attendanceDate || todayStr;
-    const attendanceToolRows = s.staff.map(function (st) {
+    const attendanceToolRows = s.staff.filter(function (st) { if (st.Status === 'Resigned') return false; if (st.JoiningDate && String(toolDateResolved) < String(st.JoiningDate)) return false; return true; }).map(function (st) {
       const rec = attendanceDeduped.find(function (a) { return a.StaffName === st.Name && a.Date === toolDateResolved; });
       const status = rec ? rec.Status : 'Not marked';
       const isMarked = !!rec && !(s.attendanceUnlocked || {})[st.Name + '|' + toolDateResolved];
@@ -7575,7 +7684,7 @@ class Component extends DCLogic {
     const isHrushikesh = !!(s.session && s.session.name === 'Hrushikesh Padhi');
     const canSeeAudit = !!(s.session && (s.session.role === 'Owner' || s.session.name === 'Hrushikesh Padhi'));
     const _auditQ = String((s.listSearch || {}).audit || '').trim().toLowerCase();
-    const auditRows = (s.auditLog || []).map(function (a) { return Object.assign({}, a, { Timestamp: self.fmtIST(a.Timestamp) }); }).filter(function (a) { const _act = String(a.Action || ''); if (/^(Added|Marked)/.test(_act)) return false; if (!_auditQ) return true; return (String(a.User || '') + ' ' + String(a.Action || '') + ' ' + String(a.Details || '') + ' ' + String(a.Module || '')).toLowerCase().indexOf(_auditQ) !== -1; });
+    const auditRows = (s.auditLog || []).map(function (a) { return Object.assign({}, a, { Timestamp: self.fmtIST(a.Timestamp) }); }).filter(function (a) { const _act = String(a.Action || ''); const _det = String(a.Details || ''); if (_det.indexOf('→') === -1 && !/^Deleted/.test(_act)) return false; if (!_auditQ) return true; return (String(a.User || '') + ' ' + String(a.Action || '') + ' ' + String(a.Details || '') + ' ' + String(a.Module || '')).toLowerCase().indexOf(_auditQ) !== -1; });
     const auditBtnLabel = s.auditLoading ? 'Loading\u2026' : (s.auditLoaded ? 'Refresh' : 'Load change history');
     const auditEmptyText = s.auditLoaded ? 'No changes match your search.' : 'Tap "Load change history" to view all edits.';
     const isSukadev = !!(s.session && s.session.name === 'Sukadev');
@@ -7763,7 +7872,7 @@ class Component extends DCLogic {
     const siteDefaults = { SiteName: editRecordRaw.SiteName || '' };
     const materialDefaults = { MaterialName: editRecordRaw.MaterialName || '', DefaultUnit: editRecordRaw.DefaultUnit || 'TON' };
     const tmrw = (function () { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); })();
-    const staffDefaults = { RateFrom: tmrw, rateHistText: self.rateHistory(editRecordRaw).filter(function (x) { return x.from > '0000-01-01'; }).map(function (x) { return '₹' + x.rate + ' from ' + x.from; }).join(' · '), Name: editRecordRaw.Name || '', Role: editRecordRaw.Role || '', ContactNumber: editRecordRaw.ContactNumber || '', SalaryBasis: editRecordRaw.SalaryBasis || 'Monthly', MonthlyAmount: editRecordRaw.MonthlyAmount != null ? editRecordRaw.MonthlyAmount : '', DailyRate: editRecordRaw.DailyRate != null ? editRecordRaw.DailyRate : '', BFAmount: editRecordRaw.BFAmount != null ? editRecordRaw.BFAmount : '' };
+    const staffDefaults = { RateFrom: tmrw, rateHistText: self.rateHistory(editRecordRaw).filter(function (x) { return x.from > '0000-01-01'; }).map(function (x) { return '₹' + x.rate + ' from ' + x.from; }).join(' · '), Name: editRecordRaw.Name || '', Role: editRecordRaw.Role || '', ContactNumber: editRecordRaw.ContactNumber || '', SalaryBasis: editRecordRaw.SalaryBasis || 'Monthly', MonthlyAmount: editRecordRaw.MonthlyAmount != null ? editRecordRaw.MonthlyAmount : '', DailyRate: editRecordRaw.DailyRate != null ? editRecordRaw.DailyRate : '', BFAmount: editRecordRaw.BFAmount != null ? editRecordRaw.BFAmount : '', JoiningDate: editRecordRaw.JoiningDate || '', Status: editRecordRaw.Status || 'Active' };
     const staffSalaryDefaults = { StaffName: s.selectedStaff || '', Month: isEditing ? this.monthLabelToKey(editRecordRaw.Month) : salaryDefaultMonth, DaysWorked: editRecordRaw.DaysWorked != null ? editRecordRaw.DaysWorked : (isEditing ? '' : salaryDefaultDays), Basic: editRecordRaw.Basic != null ? editRecordRaw.Basic : (isEditing ? '' : salaryDefaultBasic), DA: editRecordRaw.DA != null ? editRecordRaw.DA : '', Deductions: editRecordRaw.Deductions != null ? editRecordRaw.Deductions : '', BFDue: editRecordRaw.BFDue != null ? editRecordRaw.BFDue : '', Remarks: editRecordRaw.Remarks || '' };
     const staffPaymentDefaults = { StaffName: s.selectedStaff || '', Date: editRecordRaw.Date || todayStr, AmountPaid: editRecordRaw.AmountPaid != null ? editRecordRaw.AmountPaid : '', PaymentMethod: editRecordRaw.PaymentMethod || 'Bank Transfer', ReferenceNumber: editRecordRaw.ReferenceNumber || '', Remarks: editRecordRaw.Remarks || '', WalletUser: editRecordRaw.WalletUser || myName };
     const userContactDefaults = { ContactNumber: editRecordRaw.ContactNumber || '' };
@@ -7847,7 +7956,7 @@ class Component extends DCLogic {
       theme: s.theme, themeToggleLabel: s.theme === 'light' ? 'Dark Mode' : 'Light Mode', toggleTheme: this.toggleTheme.bind(this),
       handleLogin: this.handleLogin.bind(this), logout: this.logout.bind(this), goBack: this.goBack.bind(this), partyOutstanding: partyOutstanding, onPartyPickerChange: this.onPartyPickerChange.bind(this),
       dupGroups: dupGroups, dupCount: dupGroups.length, dupPanelOpen: s.dupPanelOpen, toggleDupPanel: this.toggleDupPanel.bind(this),
-      listSearch: s.listSearch || {}, onSearchSuppliers: this.setGenericFilter('listSearch', 'suppliers'), onSearchDiesel: this.setGenericFilter('listSearch', 'diesel'), onSearchVehicles: this.setGenericFilter('listSearch', 'vehicles'), onSearchSites: this.setGenericFilter('listSearch', 'sites'), onSearchMaterials: this.setGenericFilter('listSearch', 'materials'), onSearchStaff: this.setGenericFilter('listSearch', 'staff'), onSearchMistri: this.setGenericFilter('listSearch', 'mistri'), onSearchLabour: this.setGenericFilter('listSearch', 'labour'),
+      listSearch: s.listSearch || {}, onSearchSuppliers: this.setGenericFilter('listSearch', 'suppliers'), onSearchDiesel: this.setGenericFilter('listSearch', 'diesel'), onSearchVehicles: this.setGenericFilter('listSearch', 'vehicles'), onSearchSites: this.setGenericFilter('listSearch', 'sites'), onSearchMaterials: this.setGenericFilter('listSearch', 'materials'), onSearchStaff: this.setGenericFilter('listSearch', 'staff'), onSearchMistri: this.setGenericFilter('listSearch', 'mistri'), onSearchLabour: this.setGenericFilter('listSearch', 'labour'), onClearSuppliers: this.clearGenericFilter('listSearch','suppliers'), onClearDiesel: this.clearGenericFilter('listSearch','diesel'), onClearVehicles: this.clearGenericFilter('listSearch','vehicles'), onClearSites: this.clearGenericFilter('listSearch','sites'), onClearMaterials: this.clearGenericFilter('listSearch','materials'), onClearStaff: this.clearGenericFilter('listSearch','staff'), onClearMistri: this.clearGenericFilter('listSearch','mistri'), onClearLabour: this.clearGenericFilter('listSearch','labour'), onClearAudit: this.clearGenericFilter('listSearch','audit'),
       dieselForIsVehicle: s.dieselForIsVehicle !== false, setDieselForVehicle: this.setDieselForVehicle.bind(this), setDieselForSite: this.setDieselForSite.bind(this),
       dieselForVehicleBtnStyle: dieselForToggleStyle(dieselForIsVehicleVal), dieselForSiteBtnStyle: dieselForToggleStyle(!dieselForIsVehicleVal),
       dieselForVehicleBtnLabel: dieselForIsVehicleVal ? '\u2713 Vehicle' : 'Vehicle', dieselForSiteBtnLabel: !dieselForIsVehicleVal ? '\u2713 Site' : 'Site',
@@ -7896,7 +8005,7 @@ class Component extends DCLogic {
       closeDashPopup: function () { self.setState({ dashboardPopup: null }); },
       onOpenSupplierPurchase: openDashPopup('Total Supplier Purchase — by Supplier', toPopupRows(supplierPurchaseBreakdown)),
       onOpenSupplierPaid: openDashPopup('Total Supplier Paid — by Supplier', toPopupRows(supplierPaidBreakdown)),
-      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)), dashCashInHand: sukadevWallet.balanceFmt, dashPending: apprV.apprBadge,
+      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)), dashCashInHand: sukadevWallet.balanceFmt, dashPending: apprV.pendingCount,
       onOpenDieselCost: openDashPopup('Total Diesel Cost — by Fuel Station', toPopupRows(dieselCostBreakdown)),
       onOpenDieselPaid: openDashPopup('Total Diesel Paid — by Fuel Station', toPopupRows(dieselPaidBreakdown)),
       onOpenDieselOutstanding: openDashPopup('Total Diesel Outstanding — by Fuel Station', toPopupRows(dieselOutstandingBreakdown)),
