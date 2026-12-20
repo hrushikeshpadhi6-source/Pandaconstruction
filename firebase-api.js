@@ -625,7 +625,7 @@
         rangeNames.forEach(function (n, i) { out.data[n] = arrs[i]; });
         return out;
       }
-      case "getAuditLog": { const s = await db.collection("auditLog").orderBy("Timestamp", "desc").get(); return { success: true, data: s.docs.map(function (d) { return d.data(); }) }; }
+      case "getAuditLog": { const s = await db.collection("auditLog").orderBy("Timestamp", "desc").limit(400).get(); return { success: true, data: s.docs.map(function (d) { return d.data(); }) }; }
       case "updateUserContact": {
         const users = await colToArray("users");
         const u = users.find(function (x) { return x.Name === p.Name; });

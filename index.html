@@ -18,8 +18,8 @@
   select, input, button { font-family: 'Manrope', sans-serif; }
   ::placeholder { color: var(--muted2, #6f6e6b); }
   [data-app-theme="light"] { --bg:#f5f4f0; --sidebar:#ffffff; --surface:#ffffff; --border:#e2e0da; --border-soft:#eae8e2; --text:#1c1a16; --muted:#6b6862; --muted2:#8f8c86; --chip:#efece4; }
-  [data-app-theme="dark"] { --bg:#0e1420; --sidebar:#141b2a; --surface:#19202e; --border:#2a3447; --border-soft:#222b3b; --text:#e8ebf0; --muted:#8b96a8; --muted2:#667085; --chip:#222b3b; --gold:#d9b35c; }
-  [data-app-theme="light"] { --gold:#d4af37; }
+  [data-app-theme="dark"] { --bg:#0e1420; --sidebar:#141b2a; --surface:#19202e; --border:#2a3447; --border-soft:#222b3b; --text:#e8ebf0; --muted:#8b96a8; --muted2:#667085; --chip:#222b3b; --gold:#3b82f6; }
+  [data-app-theme="light"] { --gold:#2563eb; }
   table thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; }
   tbody:empty { display: block; }
   tbody:empty::after { content: "No records for this range."; display: block; padding: 28px; text-align: center; color: var(--muted); font-size: 13px; }
@@ -91,7 +91,7 @@
         <sc-if value="{{ loginError }}">
           <div style="color:#e2574c;font-size:13px;">{{ loginError }}</div>
         </sc-if>
-        <button type="submit" disabled="{{ loggingIn }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:12px;border-radius:8px;border:none;cursor:pointer;font-size:14px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ loginBtnOpacity }};">
+        <button type="submit" disabled="{{ loggingIn }}" style="background:var(--gold);color:#fff;font-weight:700;padding:12px;border-radius:8px;border:none;cursor:pointer;font-size:14px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ loginBtnOpacity }};">
           <sc-if value="{{ loggingIn }}"><span style="width:16px;height:16px;border-radius:50%;border:2px solid rgba(14,14,16,0.3);border-top-color:#0e0e10;animation:pandaSpin 0.7s linear infinite;display:inline-block;"></span></sc-if>
           <span>{{ loginBtnLabel }}</span>
         </button>
@@ -117,7 +117,7 @@
           <div style="color:#e2574c;font-size:13px;">{{ signupError }}</div>
         </sc-if>
         <div style="font-size:12px;color:var(--muted);">Your account needs approval from Hrushikesh Padhi (Admin 1) before you can log in.</div>
-        <button type="submit" disabled="{{ signingUp }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:12px;border-radius:8px;border:none;cursor:pointer;font-size:14px;margin-top:6px;">{{ signupBtnLabel }}</button>
+        <button type="submit" disabled="{{ signingUp }}" style="background:var(--gold);color:#fff;font-weight:700;padding:12px;border-radius:8px;border:none;cursor:pointer;font-size:14px;margin-top:6px;">{{ signupBtnLabel }}</button>
       </form>
       <button type="button" onClick="{{ toggleAuthMode }}" style="margin-top:14px;background:transparent;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:13px;">Already have an account? Sign In</button>
       </sc-if>
@@ -169,7 +169,7 @@
 
   <sc-if value="{{ announcement.enabled }}">
     <div style="position:fixed;top:0;left:0;right:0;z-index:260;background:var(--gold);overflow:hidden;white-space:nowrap;padding:7px 0;box-shadow:0 1px 4px rgba(0,0,0,0.2);">
-      <div style="display:inline-block;padding-left:100%;animation:pandaConvoy 18s linear infinite;color:#0e0e10;font-weight:700;font-size:13px;">{{ announcement.message }}</div>
+      <div style="display:inline-block;padding-left:100%;animation:pandaConvoy 18s linear infinite;color:#fff;font-weight:700;font-size:13px;">{{ announcement.message }}</div>
     </div>
   </sc-if>
 
@@ -346,9 +346,13 @@
       </div>
     </sc-if>
     <sc-if value="{{ !loading }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-bottom:18px;">
+        <div style="font-size:20px;font-weight:800;">{{ greetWord }}, {{ userFirstName }}</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px;">{{ clockDay }}, {{ clockDate }}</div>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:22px;">
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
-          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(63,181,127,.16);color:#3fb57f;display:flex;align-items:center;justify-content:center;font-size:15px;">💵</span><span style="font-size:11.5px;color:var(--muted);">Cash in Hand</span></div>
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="width:30px;height:30px;border-radius:9px;background:rgba(63,181,127,.16);color:#3fb57f;display:flex;align-items:center;justify-content:center;font-size:15px;">💵</span><span style="font-size:11.5px;color:var(--muted);">Total Available Balance</span></div>
           <div style="font-size:21px;font-weight:800;">{{ dashCashInHand }}</div>
         </div>
         <div onClick="{{ onOpenSupplierOutstanding }}" style="cursor:pointer;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.28);">
@@ -438,7 +442,7 @@
     <sc-if value="{{ viewIs.suppliers }}">
       <input type="text" value="{{ listSearch.suppliers }}" onChange="{{ onSearchSuppliers }}" placeholder="Search suppliers..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
 
-      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openSupplierModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Supplier</button></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openSupplierModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Supplier</button></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
         <sc-for list="{{ supplierCards }}" as="sup" hint-placeholder-count="3">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
@@ -545,8 +549,8 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div style="font-weight:800;font-size:20px;">{{ siteDetail.name }}</div>
         <div style="display:flex;gap:8px;">
-          <button onClick="{{ onLogExpenseForDetail }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Log Expenditure</button>
-          <button onClick="{{ onAllocateForDetail }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};">+ Allocate to Site</button>
+          <button onClick="{{ onLogExpenseForDetail }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Log Expenditure</button>
+          <button onClick="{{ onAllocateForDetail }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};">+ Allocate to Site</button>
           <button onClick="{{ onTransferForDetail }}" style="background:transparent;border:1px solid var(--gold);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;">Transfer Balance</button>
         </div>
       </div>
@@ -663,7 +667,7 @@
         <div style="display:flex;gap:8px;align-items:flex-end;">
           <button onClick="{{ exportTransactionsExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;">Export Excel</button>
           <button onClick="{{ exportTransactionsPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;">Export PDF</button>
-          <button onClick="{{ openTransactionModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;">+ Add Transaction</button>
+          <button onClick="{{ openTransactionModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;">+ Add Transaction</button>
         </div>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -736,7 +740,7 @@
         <div style="display:flex;gap:8px;align-items:flex-end;">
           <button onClick="{{ exportPaymentsExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;">Export Excel</button>
           <button onClick="{{ exportPaymentsPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-size:13px;white-space:nowrap;">Export PDF</button>
-          <button onClick="{{ openPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button>
+          <button onClick="{{ openPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button>
           <button onClick="{{ openPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button>
         </div>
       </div>
@@ -772,7 +776,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.bf }}">
-      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openBFModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add BF Entry</button></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openBFModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add BF Entry</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:700px;">
           <thead><tr>
@@ -916,7 +920,7 @@
           <button onClick="{{ onVehiclesSummaryAll }}" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;">All</button>
           <button onClick="{{ onExportVehiclesSummaryPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF (All Vehicles)</button>
         </div>
-        <button onClick="{{ openVehicleModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Vehicle</button>
+        <button onClick="{{ openVehicleModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Vehicle</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;" data-card-grid>
         <sc-for list="{{ vehicleCards }}" as="v" hint-placeholder-count="3">
@@ -965,8 +969,8 @@
       </div>
       <div style="color:var(--muted2);font-size:12px;margin-bottom:20px;">Income = fare earned using this vehicle instead of a supplier's. Net P/L per day = Income − Diesel Cost − Driver Fee − Other Expense.</div>
       <div style="display:flex;gap:8px;margin-bottom:16px;">
-        <button onClick="{{ vehicleDetail.onTabLog }}" style="background:{{ vehicleDetail.tabIsLog ? 'var(--gold)' : 'transparent' }};color:{{ vehicleDetail.tabIsLog ? '#0e0e10' : 'var(--text)' }};font-weight:700;border:1px solid var(--border);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Daily Log</button>
-        <button onClick="{{ vehicleDetail.onTabWallet }}" style="background:{{ vehicleDetail.tabIsWallet ? 'var(--gold)' : 'transparent' }};color:{{ vehicleDetail.tabIsWallet ? '#0e0e10' : 'var(--text)' }};font-weight:700;border:1px solid var(--border);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Driver Wallet</button>
+        <button onClick="{{ vehicleDetail.onTabLog }}" style="background:{{ vehicleDetail.tabIsLog ? 'var(--gold)' : 'transparent' }};color:{{ vehicleDetail.tabIsLog ? '#fff' : 'var(--text)' }};font-weight:700;border:1px solid var(--border);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Daily Log</button>
+        <button onClick="{{ vehicleDetail.onTabWallet }}" style="background:{{ vehicleDetail.tabIsWallet ? 'var(--gold)' : 'transparent' }};color:{{ vehicleDetail.tabIsWallet ? '#fff' : 'var(--text)' }};font-weight:700;border:1px solid var(--border);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Driver Wallet</button>
       </div>
       <sc-if value="{{ vehicleDetail.tabIsLog }}">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -977,7 +981,7 @@
           <input type="date" value="{{ vehicleDetail.vehicleDetailFilter.to }}" onChange="{{ vehicleDetail.onVehicleDetailTo }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 8px;font-size:12px;" />
           <button onClick="{{ vehicleDetail.onVehicleDetailAll }}" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;">All</button>
         </div>
-        <button onClick="{{ vehicleDetail.onAddLog }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Daily Log</button>
+        <button onClick="{{ vehicleDetail.onAddLog }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Daily Log</button>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:700px;">
@@ -1015,7 +1019,7 @@
         <div style="background:var(--surface);border:1px solid var(--gold);border-radius:10px;padding:18px;"><div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Balance</div><div style="font-size:20px;font-weight:800;color:{{ vehicleDetail.walletBalanceColor }};">{{ vehicleDetail.walletBalanceFmt }}</div></div>
       </div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
-        <button onClick="{{ vehicleDetail.onAddAllocation }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Allocation</button>
+        <button onClick="{{ vehicleDetail.onAddAllocation }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Allocation</button>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:500px;">
@@ -1069,7 +1073,7 @@
             </select>
           </div>
         </div>
-        <button onClick="{{ openDieselTxModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;">+ Add Diesel Entry</button>
+        <button onClick="{{ openDieselTxModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;white-space:nowrap;">+ Add Diesel Entry</button>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;"><button onClick="{{ exportDieselTxExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button><button onClick="{{ exportDieselTxPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -1111,7 +1115,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.dieselPayments }}">
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:16px;"><button onClick="{{ openDieselPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Diesel Payment</button><button onClick="{{ openDieselPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:16px;"><button onClick="{{ openDieselPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Diesel Payment</button><button onClick="{{ openDieselPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:800px;">
           <thead><tr>
@@ -1143,7 +1147,7 @@
     </sc-if>
 
     <sc-if value="{{ viewIs.dieselBF }}">
-      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openDieselBFModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Diesel BF</button></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openDieselBFModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Diesel BF</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:700px;">
           <thead><tr>
@@ -1175,7 +1179,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
         <div style="color:var(--muted);font-size:13px;">{{ siteCount }} sites on record</div>
-        <div style="display:flex;gap:8px;"><button onClick="{{ exportSitesExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button><button onClick="{{ exportSitesPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button><button onClick="{{ openSiteModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Site</button></div>
+        <div style="display:flex;gap:8px;"><button onClick="{{ exportSitesExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button><button onClick="{{ exportSitesPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button><button onClick="{{ openSiteModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Site</button></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
         <sc-for list="{{ siteRows }}" as="r" hint-placeholder-count="4">
@@ -1191,8 +1195,8 @@
               <div><div style="font-size:11px;color:var(--muted);">Cement Stock</div><div style="font-size:14px;font-weight:700;">{{ r.cementStock }} bags</div></div>
             </div>
             <div style="display:flex;gap:8px;">
-              <button onClick="{{ r.onLogExpense }}" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:8px 10px;border-radius:6px;border:none;cursor:pointer;font-size:12px;">+ Log Expenditure</button>
-              <button onClick="{{ r.onAllocate }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:8px 10px;border-radius:6px;border:none;cursor:pointer;font-size:12px;opacity:{{ moneyGateOpacity }};">+ Allocate</button>
+              <button onClick="{{ r.onLogExpense }}" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:8px 10px;border-radius:6px;border:none;cursor:pointer;font-size:12px;">+ Log Expenditure</button>
+              <button onClick="{{ r.onAllocate }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:8px 10px;border-radius:6px;border:none;cursor:pointer;font-size:12px;opacity:{{ moneyGateOpacity }};">+ Allocate</button>
             </div>
           </div>
         </sc-for>
@@ -1202,7 +1206,7 @@
     <sc-if value="{{ viewIs.materials }}">
       <input type="text" value="{{ listSearch.materials }}" onChange="{{ onSearchMaterials }}" placeholder="Search materials..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
 
-      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openMaterialModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Material</button></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;"><button onClick="{{ openMaterialModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Material</button></div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;">
           <thead><tr>
@@ -1236,7 +1240,7 @@
           <button onClick="{{ exportCementExcel }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button>
           <button onClick="{{ exportCementPDF }}" style="background:transparent;border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button>
           <button onClick="{{ openCementUsedModal }}" style="background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;">+ Log Cement Used</button>
-          <button onClick="{{ openCementReceivedModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Log Cement Received</button>
+          <button onClick="{{ openCementReceivedModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Log Cement Received</button>
         </div>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
@@ -1340,7 +1344,7 @@
             </div>
           </sc-if>
           <sc-if value="{{ myTaskNotCompletedToday }}">
-            <button onClick="{{ onMarkTaskCompleted }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Mark Task Completed</button>
+            <button onClick="{{ onMarkTaskCompleted }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Mark Task Completed</button>
           </sc-if>
         </div>
       </sc-if>
@@ -1383,7 +1387,7 @@
       <input type="text" value="{{ listSearch.staff }}" onChange="{{ onSearchStaff }}" placeholder="Search staff..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button onClick="{{ openStaffModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Staff</button>
+        <button onClick="{{ openStaffModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Staff</button>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:960px;">
@@ -1470,7 +1474,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.salarySlips }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.salarySlips }}</span>Salary Slips</div>
-        <button onClick="{{ openStaffSalaryModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Salary Slip</button>
+        <button onClick="{{ openStaffSalaryModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Salary Slip</button>
       </div>
       <sc-if value="{{ sectionExpanded.salarySlips }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -1505,7 +1509,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.staffPayments }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.staffPayments }}</span>Payments</div>
-        <button onClick="{{ openStaffPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button>
+        <button onClick="{{ openStaffPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button>
       </div>
       <sc-if value="{{ sectionExpanded.staffPayments }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -1574,7 +1578,7 @@
       <input type="text" value="{{ listSearch.mistri }}" onChange="{{ onSearchMistri }}" placeholder="Search mistri..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button onClick="{{ openMistriModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Mistri</button>
+        <button onClick="{{ openMistriModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Mistri</button>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:820px;">
@@ -1633,7 +1637,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.mistriDue }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.mistriDue }}</span>Due Entries <span style="font-size:12px;color:var(--muted2);font-weight:400;">(a mistri can have entries for more than one site)</span></div>
-        <button onClick="{{ openMistriDueModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Due Entry</button>
+        <button onClick="{{ openMistriDueModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Due Entry</button>
       </div>
       <sc-if value="{{ sectionExpanded.mistriDue }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -1677,7 +1681,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.mistriPayments }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.mistriPayments }}</span>Payments</div>
-        <div style="display:flex;gap:8px;"><button onClick="{{ openMistriPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button><button onClick="{{ openMistriPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
+        <div style="display:flex;gap:8px;"><button onClick="{{ openMistriPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button><button onClick="{{ openMistriPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
       </div>
       <sc-if value="{{ sectionExpanded.mistriPayments }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -1741,7 +1745,7 @@
       <input type="text" value="{{ listSearch.labour }}" onChange="{{ onSearchLabour }}" placeholder="Search labour..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
 
       <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
-        <button onClick="{{ openLabourModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Labour</button>
+        <button onClick="{{ openLabourModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">+ Add Labour</button>
       </div>
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
         <table style="width:100%;border-collapse:collapse;min-width:860px;">
@@ -1819,7 +1823,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.labourEntries }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.labourEntries }}</span>Entries <span style="font-size:12px;color:var(--muted2);font-weight:400;">(daily or contract work, per site)</span></div>
-        <button onClick="{{ openLabourEntryModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Entry</button>
+        <button onClick="{{ openLabourEntryModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Add Entry</button>
       </div>
       <sc-if value="{{ sectionExpanded.labourEntries }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -1859,7 +1863,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div onClick="{{ sectionToggle.labourPayments }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.labourPayments }}</span>Payments</div>
-        <div style="display:flex;gap:8px;"><button onClick="{{ openLabourPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button><button onClick="{{ openLabourPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
+        <div style="display:flex;gap:8px;"><button onClick="{{ openLabourPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Payment</button><button onClick="{{ openLabourPaymentDiscountModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Add Discount</button></div>
       </div>
       <sc-if value="{{ sectionExpanded.labourPayments }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -2284,8 +2288,8 @@
             <option value="staff">Staff-wise</option>
             <option value="labour">Labour-wise</option>
           </select>
-          <button onClick="{{ exportBreakdownExcel }}" style="background:var(--gold);color:#0e0e10;font-weight:700;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button>
-          <button onClick="{{ exportBreakdownPDF }}" style="background:var(--gold);color:#0e0e10;font-weight:700;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button>
+          <button onClick="{{ exportBreakdownExcel }}" style="background:var(--gold);color:#fff;font-weight:700;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export Excel</button>
+          <button onClick="{{ exportBreakdownPDF }}" style="background:var(--gold);color:#fff;font-weight:700;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:13px;">Export PDF</button>
         </div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
           <table style="width:100%;border-collapse:collapse;min-width:760px;">
@@ -2384,7 +2388,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
         <div onClick="{{ sectionToggle.fundTransfers }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.fundTransfers }}</span>Fund Transfers</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <sc-if value="{{ isOwnerOrAdmin1 }}"><button onClick="{{ openFundTransferModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send Money</button></sc-if>
+          <sc-if value="{{ isOwnerOrAdmin1 }}"><button onClick="{{ openFundTransferModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send Money</button></sc-if>
           <sc-if value="{{ !isOwnerOrAdmin1 }}"><button onClick="{{ openFundTransferModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send to Labour</button></sc-if>
           <button onClick="{{ openPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send to Supplier</button>
           <button onClick="{{ openDieselPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:transparent;border:1px solid var(--border);color:var(--gold);font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send to Diesel</button>
@@ -2449,7 +2453,7 @@
       </sc-if>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
         <div onClick="{{ sectionToggle.siteExpenditure }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.siteExpenditure }}</span>Site Expenditure</div>
-        <button onClick="{{ openSiteExpenseModal }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Log Expenditure</button>
+        <button onClick="{{ openSiteExpenseModal }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">+ Log Expenditure</button>
       </div>
       <sc-if value="{{ sectionExpanded.siteExpenditure }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -2478,7 +2482,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
         <div onClick="{{ sectionToggle.siteAllocations }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.siteAllocations }}</span>Site Allocations</div>
-        <button onClick="{{ openSiteAllocationModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Allocate to Site</button>
+        <button onClick="{{ openSiteAllocationModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Allocate to Site</button>
       </div>
       <sc-if value="{{ sectionExpanded.siteAllocations }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -2511,7 +2515,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;margin-top:24px;flex-wrap:wrap;gap:10px;">
         <div onClick="{{ sectionToggle.otherPayments }}" style="cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;"><span style="color:var(--muted);font-size:12px;">{{ sectionIcon.otherPayments }}</span>Other Payments</div>
-        <button onClick="{{ openOtherPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send Payment</button>
+        <button onClick="{{ openOtherPaymentModal }}" disabled="{{ !moneyEnabled }}" title="{{ moneyGateTitle }}" style="background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;opacity:{{ moneyGateOpacity }};cursor:{{ moneyGateCursor }};">+ Send Payment</button>
       </div>
       <sc-if value="{{ sectionExpanded.otherPayments }}">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;">
@@ -2815,7 +2819,7 @@
           <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Export Raw Data</div>
           <div style="font-size:13px;color:var(--muted);max-width:480px;">Download every record from the database as one Excel file (one sheet per module) — open it in Excel or Google Sheets to view/search the raw data.</div>
         </div>
-        <button onClick="{{ onExportRawData }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;white-space:nowrap;">Export All Data (Excel)</button>
+        <button onClick="{{ onExportRawData }}" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;white-space:nowrap;">Export All Data (Excel)</button>
       </div>
 
       <div style="font-weight:700;margin-bottom:10px;">Billing</div>
@@ -2829,7 +2833,7 @@
           </sc-if>
           <sc-if value="{{ billing.canMarkPaid }}">
             <sc-if value="{{ !billing.invoiceIsPaid }}">
-              <button onClick="{{ billing.onMarkInvoicePaid }}" style="margin-top:12px;background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Mark as Paid</button>
+              <button onClick="{{ billing.onMarkInvoicePaid }}" style="margin-top:12px;background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Mark as Paid</button>
             </sc-if>
           </sc-if>
         </div>
@@ -2841,7 +2845,7 @@
           <sc-if value="{{ billing.canMarkPaid }}">
             <sc-if value="{{ billing.maintIsDue }}">
               <sc-if value="{{ !billing.maintIsPaid }}">
-                <button onClick="{{ billing.onMarkMaintPaid }}" style="margin-top:12px;background:var(--gold);color:#0e0e10;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Mark as Paid</button>
+                <button onClick="{{ billing.onMarkMaintPaid }}" style="margin-top:12px;background:var(--gold);color:#fff;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Mark as Paid</button>
               </sc-if>
             </sc-if>
           </sc-if>
@@ -2940,7 +2944,7 @@
           </div>
           <form onSubmit="{{ onSaveMaintenanceMessage }}" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;">
             <textarea name="Message" placeholder="Message shown to locked-out users" defaultValue="{{ maintenanceMessage }}" style="flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:13px;resize:vertical;min-height:50px;box-sizing:border-box;"></textarea>
-            <button type="submit" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Save Message</button>
+            <button type="submit" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Save Message</button>
           </form>
         </div>
       </sc-if>
@@ -2954,7 +2958,7 @@
           </div>
           <form onSubmit="{{ onSaveAnnouncementMessage }}" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;">
             <textarea name="Message" placeholder="e.g. 2 days left to pay this month's subscription — please clear dues." defaultValue="{{ announcement.message }}" style="flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:13px;resize:vertical;min-height:50px;box-sizing:border-box;"></textarea>
-            <button type="submit" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Save Message</button>
+            <button type="submit" style="background:var(--gold);color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">Save Message</button>
           </form>
         </div>
       </sc-if>
@@ -3003,7 +3007,7 @@
       <sc-if value="{{ canSeeAudit }}">
       <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;flex-wrap:wrap;gap:8px;">
         <div style="font-weight:700;">Change History <span style="color:var(--muted);font-weight:400;font-size:12px;">(owners only — who changed what, and when)</span></div>
-        <button type="button" onClick="{{ onLoadAudit }}" style="background:var(--gold);color:#0e0e10;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">{{ auditBtnLabel }}</button>
+        <button type="button" onClick="{{ onLoadAudit }}" style="background:var(--gold);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">{{ auditBtnLabel }}</button>
       </div>
       <input type="text" value="{{ listSearch.audit }}" onChange="{{ onSearchAudit }}" placeholder="Search change history..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box;" />
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:auto;margin-bottom:24px;">
@@ -3079,7 +3083,7 @@
       </div>
       <div style="display:flex;gap:10px;">
         <button onClick="{{ closeAccessModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit;">Cancel</button>
-        <button onClick="{{ saveEditAccess }}" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-family:inherit;">Save</button>
+        <button onClick="{{ saveEditAccess }}" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-family:inherit;">Save</button>
       </div>
     </div>
   </div>
@@ -3135,7 +3139,7 @@
           <div style="color:var(--muted2);font-size:12px;">Material Amount = Quantity × Rate. Fare = Quantity × Fare/unit, added to supplier's outstanding only if paid to Supplier vehicle — Self vehicle fare is tracked separately and excluded.</div>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3161,7 +3165,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ payDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3177,7 +3181,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3194,7 +3198,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ bfDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3209,7 +3213,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ personBFDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3229,7 +3233,7 @@
           <textarea name="Notes" placeholder="Notes (optional)" defaultValue="{{ vehicleDefaults.Notes }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3252,7 +3256,7 @@
           <textarea name="Remarks" placeholder="Remarks (optional)" defaultValue="{{ vehicleLogDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3298,7 +3302,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ dieselTxDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3318,7 +3322,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ dieselPayDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3335,7 +3339,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3353,7 +3357,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ dieselBFDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3367,7 +3371,7 @@
           <input type="text" name="MaterialType" placeholder="Material Types (comma separated, e.g. Sand, Cement, Steel)" defaultValue="{{ supplierDefaults.MaterialType }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3378,7 +3382,7 @@
           <input type="text" name="SiteName" placeholder="Site Name" required="true" defaultValue="{{ siteDefaults.SiteName }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3390,7 +3394,7 @@
           <select name="DefaultUnit" defaultValue="{{ materialDefaults.DefaultUnit }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;"><sc-for list="{{ unitOptions }}" as="opt" hint-placeholder-count="4"><option value="{{ opt }}">{{ opt }}</option></sc-for></select>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3418,7 +3422,7 @@
           <sc-if value="{{ staffRateReadOnly }}"><div style="color:var(--muted2);font-size:12px;">Only Owner / Admin 1 can edit salary rate and BF balance.</div></sc-if>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3444,7 +3448,7 @@
           <div style="color:var(--muted2);font-size:12px;">Net Salary = Basic (from attendance) + Addition − Deduction, calculated automatically. BF balance stays tracked separately at staff level.</div>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3467,7 +3471,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ staffPaymentDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3478,7 +3482,7 @@
           <input type="text" name="ContactNumber" placeholder="WhatsApp Number with country code, e.g. 9199XXXXXXX" required="true" defaultValue="{{ userContactDefaults.ContactNumber }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3495,7 +3499,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ fundTransferDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3523,7 +3527,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ siteAllocationDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3543,7 +3547,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ driverAllocationDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3573,7 +3577,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ siteTransferDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3595,7 +3599,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ siteExpenseDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3610,7 +3614,7 @@
           <textarea name="Remarks" placeholder="Remarks (optional)" defaultValue="{{ cementReceivedDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3625,7 +3629,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks — purpose (required — press Enter to save)" defaultValue="{{ cementUsedDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3655,7 +3659,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ otherPaymentDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3668,7 +3672,7 @@
           <input type="number" step="any" name="BFAmount" placeholder="BF / Advance Balance (₹)" defaultValue="{{ mistriDefaults.BFAmount }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3684,7 +3688,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ mistriDueDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3717,7 +3721,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ mistriPaymentDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3740,7 +3744,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3755,7 +3759,7 @@
           <input type="number" step="any" name="BFAmount" placeholder="BF / Advance Balance (₹)" defaultValue="{{ labourDefaults.BFAmount }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;" />
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3793,7 +3797,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ labourEntryDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3826,7 +3830,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" defaultValue="{{ labourPaymentDefaults.Remarks }}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -3849,7 +3853,7 @@
           <textarea name="Remarks" required="true" onKeyDown="{{ onRemarksKeyDown }}" placeholder="Remarks (required — press Enter to save)" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:10px;font-size:14px;box-sizing:border-box;resize:vertical;min-height:50px;"></textarea>
           <div style="display:flex;gap:10px;margin-top:6px;">
             <button type="button" onClick="{{ closeModal }}" style="flex:1;background:transparent;border:1px solid var(--border);color:var(--text);padding:11px;border-radius:8px;cursor:pointer;font-size:14px;">Cancel</button>
-            <button type="submit" style="flex:1;background:var(--gold);color:#0e0e10;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
+            <button type="submit" style="flex:1;background:var(--gold);color:#fff;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;font-size:14px;">Save</button>
           </div>
         </form>
       </sc-if>
@@ -7567,10 +7571,11 @@ class Component extends DCLogic {
     const modalIs = { driverAllocation: s.modal === 'driverAllocation', siteTransfer: s.modal === 'siteTransfer', transaction: s.modal === 'transaction', payment: s.modal === 'payment', bf: s.modal === 'bf', dieselTx: s.modal === 'dieselTx', dieselPayment: s.modal === 'dieselPayment', dieselBF: s.modal === 'dieselBF', supplier: s.modal === 'supplier', site: s.modal === 'site', material: s.modal === 'material', staff: s.modal === 'staff', staffSalary: s.modal === 'staffSalary', staffPayment: s.modal === 'staffPayment', userContact: s.modal === 'userContact', fundTransfer: s.modal === 'fundTransfer', siteAllocation: s.modal === 'siteAllocation', siteExpense: s.modal === 'siteExpense', cementReceived: s.modal === 'cementReceived', cementUsed: s.modal === 'cementUsed', mistri: s.modal === 'mistri', mistriDue: s.modal === 'mistriDue', mistriPayment: s.modal === 'mistriPayment', mistriPaymentDiscount: s.modal === 'mistriPaymentDiscount', labour: s.modal === 'labour', labourEntry: s.modal === 'labourEntry', labourPayment: s.modal === 'labourPayment', labourPaymentDiscount: s.modal === 'labourPaymentDiscount', paymentDiscount: s.modal === 'paymentDiscount', dieselPaymentDiscount: s.modal === 'dieselPaymentDiscount', otherPayment: s.modal === 'otherPayment', staffBF: s.modal === 'staffBF', labourBF: s.modal === 'labourBF', mistriBF: s.modal === 'mistriBF', vehicle: s.modal === 'vehicle', vehicleLog: s.modal === 'vehicleLog' };
     const editRecordRaw = s.editRecord || {};
     const myName = s.session ? s.session.name : '';
+    const greetWord = (function () { const _hr = new Date().getHours(); return _hr < 12 ? 'Good morning' : (_hr < 17 ? 'Good afternoon' : 'Good evening'); })();
     const isHrushikesh = !!(s.session && s.session.name === 'Hrushikesh Padhi');
     const canSeeAudit = !!(s.session && (s.session.role === 'Owner' || s.session.name === 'Hrushikesh Padhi'));
     const _auditQ = String((s.listSearch || {}).audit || '').trim().toLowerCase();
-    const auditRows = (s.auditLog || []).map(function (a) { return Object.assign({}, a, { Timestamp: self.fmtIST(a.Timestamp) }); }).filter(function (a) { if (!_auditQ) return true; return (String(a.User || '') + ' ' + String(a.Action || '') + ' ' + String(a.Details || '') + ' ' + String(a.Module || '')).toLowerCase().indexOf(_auditQ) !== -1; });
+    const auditRows = (s.auditLog || []).map(function (a) { return Object.assign({}, a, { Timestamp: self.fmtIST(a.Timestamp) }); }).filter(function (a) { const _act = String(a.Action || ''); if (/^(Added|Marked)/.test(_act)) return false; if (!_auditQ) return true; return (String(a.User || '') + ' ' + String(a.Action || '') + ' ' + String(a.Details || '') + ' ' + String(a.Module || '')).toLowerCase().indexOf(_auditQ) !== -1; });
     const auditBtnLabel = s.auditLoading ? 'Loading\u2026' : (s.auditLoaded ? 'Refresh' : 'Load change history');
     const auditEmptyText = s.auditLoaded ? 'No changes match your search.' : 'Tap "Load change history" to view all edits.';
     const isSukadev = !!(s.session && s.session.name === 'Sukadev');
@@ -7783,7 +7788,7 @@ class Component extends DCLogic {
     const labourOptions = s.labour.map(function (l) { return l.Name; });
     const staffRateReadOnly = false;
     const dieselForIsVehicleVal = s.dieselForIsVehicle !== false;
-    const dieselForToggleStyle = function (active) { return 'flex:1;background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? '#0e0e10' : 'var(--text)') + ';font-weight:700;border:1px solid ' + (active ? 'var(--gold)' : 'var(--border)') + ';box-shadow:' + (active ? 'inset 0 1px 3px rgba(0,0,0,0.35)' : 'none') + ';opacity:' + (active ? '0.85' : '1') + ';padding:9px;border-radius:6px;cursor:' + (active ? 'default' : 'pointer') + ';font-size:13px;'; };
+    const dieselForToggleStyle = function (active) { return 'flex:1;background:' + (active ? 'var(--gold)' : 'transparent') + ';color:' + (active ? '#fff' : 'var(--text)') + ';font-weight:700;border:1px solid ' + (active ? 'var(--gold)' : 'var(--border)') + ';box-shadow:' + (active ? 'inset 0 1px 3px rgba(0,0,0,0.35)' : 'none') + ';opacity:' + (active ? '0.85' : '1') + ';padding:9px;border-radius:6px;cursor:' + (active ? 'default' : 'pointer') + ';font-size:13px;'; };
     const dupGroups = this.computeDuplicateGroups(s);
     const modalTitleMap = { driverAllocation: isEditing ? 'Edit Driver Allocation' : 'Add Driver Allocation', transaction: isEditing ? 'Edit Supplier Transaction' : 'Add Supplier Transaction', payment: isEditing ? 'Edit Supplier Payment' : 'Add Supplier Payment', paymentDiscount: 'Add Supplier Discount', bf: isEditing ? 'Edit BF Balance' : 'Add BF Balance', dieselTx: isEditing ? 'Edit Diesel Transaction' : 'Add Diesel Transaction', dieselPayment: isEditing ? 'Edit Diesel Payment' : 'Add Diesel Payment', dieselPaymentDiscount: 'Add Diesel Discount', dieselBF: isEditing ? 'Edit Diesel BF' : 'Add Diesel BF', supplier: isEditing ? 'Edit Supplier' : 'Add Supplier', site: isEditing ? 'Edit Site' : 'Add Site', material: isEditing ? 'Edit Material' : 'Add Material', staff: isEditing ? 'Edit Staff' : 'Add Staff', staffSalary: isEditing ? 'Edit Salary Slip' : 'Add Salary Slip', staffPayment: isEditing ? 'Edit Staff Payment' : 'Add Staff Payment', userContact: 'Edit WhatsApp Number', fundTransfer: isEditing ? 'Edit Fund Transfer' : 'Send Money', siteAllocation: isEditing ? 'Edit Site Allocation' : 'Allocate to Site', siteExpense: isEditing ? 'Edit Site Expenditure' : 'Log Site Expenditure', cementReceived: isEditing ? 'Edit Cement Received' : 'Log Cement Received', cementUsed: isEditing ? 'Edit Cement Used' : 'Log Cement Used', mistri: isEditing ? 'Edit Mistri' : 'Add Mistri', mistriDue: isEditing ? 'Edit Mistri Due' : 'Add Mistri Due', mistriPayment: isEditing ? 'Edit Mistri Payment' : 'Add Mistri Payment', mistriPaymentDiscount: 'Add Mistri Discount', labour: isEditing ? 'Edit Labour' : 'Add Labour', labourEntry: isEditing ? 'Edit Labour Entry' : 'Add Labour Entry', labourPayment: isEditing ? 'Edit Labour Payment' : 'Add Labour Payment', labourPaymentDiscount: 'Add Labour Discount', otherPayment: isEditing ? 'Edit Payment' : 'Send Payment', staffBF: isEditing ? 'Edit Staff BF Balance' : 'Add Staff BF Balance', labourBF: isEditing ? 'Edit Labour BF Balance' : 'Add Labour BF Balance', mistriBF: isEditing ? 'Edit Mistri BF Balance' : 'Add Mistri BF Balance', vehicle: isEditing ? 'Edit Vehicle' : 'Add Vehicle', vehicleLog: isEditing ? 'Edit Daily Log' : 'Add Daily Log', siteTransfer: isEditing ? 'Edit Site Transfer' : 'Transfer Balance' };
     const modalTitle = modalTitleMap[s.modal] || '';
@@ -7861,7 +7866,7 @@ class Component extends DCLogic {
       onToggleMaintenance: this.toggleMaintenance.bind(this), onSaveMaintenanceMessage: this.saveMaintenanceMessage.bind(this),
       announcement: s.announcement || { enabled: false, message: '' },
       announcementToggleLabel: (s.announcement && s.announcement.enabled) ? 'Turn Announcement OFF' : 'Turn Announcement ON',
-      announcementToggleStyle: 'padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;background:' + ((s.announcement && s.announcement.enabled) ? '#e2574c' : 'var(--gold)') + ';color:' + ((s.announcement && s.announcement.enabled) ? '#fff' : '#0e0e10') + ';',
+      announcementToggleStyle: 'padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap;background:' + ((s.announcement && s.announcement.enabled) ? '#e2574c' : 'var(--gold)') + ';color:' + ((s.announcement && s.announcement.enabled) ? '#fff' : '#fff') + ';',
       onToggleAnnouncement: this.toggleAnnouncement.bind(this), onSaveAnnouncementMessage: this.saveAnnouncementMessage.bind(this),
       announcementOffsetPx: (s.announcement && s.announcement.enabled) ? 34 : 0, onMigrate: this.migrateFromSheets.bind(this), onExportLetterhead: this.exportBlankLetterhead.bind(this), markAllPresent: this.markAllPresent.bind(this),
       clockTime: (function () { const n = new Date(); return n.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }); })(),
@@ -7918,7 +7923,7 @@ class Component extends DCLogic {
       topNav: buildTopNav(hasNew, newCount, apprV.apprBadge),
       userMenuOpen: !!s.userMenuOpen, navSettingsTop: go('settings'),
       userInitials: String((s.session && s.session.name) || '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join(''),
-      userFirstName: String((s.session && s.session.name) || '').split(/\s+/)[0] || '', anyNavMenuOpen: !!s.navMenu || !!s.userMenuOpen,
+      userFirstName: String((s.session && s.session.name) || '').split(/\s+/)[0] || '', greetWord: greetWord, anyNavMenuOpen: !!s.navMenu || !!s.userMenuOpen,
       toggleUserMenu: function () { self.setState({ userMenuOpen: !s.userMenuOpen, navMenu: null }); },
       closeNavMenus: function () { self.setState({ navMenu: null, userMenuOpen: false }); },
       ...apprV, syncing: !!s.syncing && !s.loading,
