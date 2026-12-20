@@ -7891,7 +7891,7 @@ class Component extends DCLogic {
       closeDashPopup: function () { self.setState({ dashboardPopup: null }); },
       onOpenSupplierPurchase: openDashPopup('Total Supplier Purchase — by Supplier', toPopupRows(supplierPurchaseBreakdown)),
       onOpenSupplierPaid: openDashPopup('Total Supplier Paid — by Supplier', toPopupRows(supplierPaidBreakdown)),
-      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)), dashCashInHand: sukadevWallet.balanceFmt, dashPending: pendingCount,
+      onOpenSupplierOutstanding: openDashPopup('Total Supplier Outstanding — by Supplier', toPopupRows(supplierOutstandingBreakdown)), dashCashInHand: sukadevWallet.balanceFmt, dashPending: apprV.apprBadge,
       onOpenDieselCost: openDashPopup('Total Diesel Cost — by Fuel Station', toPopupRows(dieselCostBreakdown)),
       onOpenDieselPaid: openDashPopup('Total Diesel Paid — by Fuel Station', toPopupRows(dieselPaidBreakdown)),
       onOpenDieselOutstanding: openDashPopup('Total Diesel Outstanding — by Fuel Station', toPopupRows(dieselOutstandingBreakdown)),
